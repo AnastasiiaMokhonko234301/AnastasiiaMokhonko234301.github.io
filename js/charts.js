@@ -77,7 +77,7 @@ document.querySelectorAll('[data-seedhead]').forEach(box => {
   const defs = el('defs', {}, svg);
   const rg = el('radialGradient', { id: 'sh-glow' }, defs);
   el('stop', { offset: '0', 'stop-color': '#f2b84b', 'stop-opacity': .5 }, rg); el('stop', { offset: '1', 'stop-color': '#f2b84b', 'stop-opacity': 0 }, rg);
-  el('circle', { cx: c, cy: c, r: 120, fill: 'url(#sh-glow)' }, svg);
+
   const all = areas.flatMap((a, ai) => a.tools.map(t => ({ ...t, ai })));
   const n = all.length;
   const spokes = el('g', {}, svg), tools = el('g', {}, svg);
