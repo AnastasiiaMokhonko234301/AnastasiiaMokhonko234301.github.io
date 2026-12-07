@@ -83,7 +83,7 @@ document.querySelectorAll('form[data-endpoint]').forEach(form => {
     form.querySelectorAll('[required]').forEach(f => {
       const err = form.querySelector(`#${f.id}-err`);
       const bad = !f.value.trim() || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value));
-      if (err) err.hidden = !bad; f.setAttribute('aria-invalid', bad); if (bad && ok) { f.focus(); ok = false; }
+      if (err) { err.hidden = !bad; if (bad) f.setAttribute('aria-describedby', err.id); else f.removeAttribute('aria-describedby'); } f.setAttribute('aria-invalid', bad); if (bad && ok) { f.focus(); ok = false; }
     });
     if (!ok) return;
     const btn = form.querySelector('[type=submit]'); btn.disabled = true; status.textContent = 'Sending…';

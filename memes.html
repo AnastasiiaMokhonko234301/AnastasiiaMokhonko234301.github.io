@@ -32,7 +32,7 @@
   <section class="phero" aria-labelledby="ph-h">
     <div class="wrap phero__grid">
       <div class="rv"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Meme of the day</span></nav><p class="kicker">Meme <span data-meme-n>1</span> of 20</p><h1 id="ph-h">A meme of the <em>day</em></h1><p class="lead">The date picks a new one every day. Can’t wait? Roll one.</p><div class="hero__actions"><button class="btn" type="button" data-meme-roll>Show a random meme</button><a class="btn btn--ghost" href="index.html">Back home</a></div></div>
-      <div class="phero__art rv-img"><img src="resources/memes/meme (1).jpg" alt="Meme of the day"></div>
+      <div class="phero__art rv-img"><img alt="Meme of the day" width="900" height="900"></div>
     </div>
   </section>
 </main>
@@ -58,7 +58,7 @@
   const N = 20, img = document.querySelector('.phero__art img'), num = document.querySelector('[data-meme-n]');
   img.style.objectFit = 'contain'; img.parentElement.style.background = 'var(--dusk)';
   const day = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5);
-  let cur = 0; const show = i => { cur = i; img.src = `resources/memes/meme (${i}).jpg`; num.textContent = i; img.animate([{ opacity: 0, transform: 'scale(.96) rotate(-1deg)' }, { opacity: 1, transform: 'none' }], { duration: 400, easing: 'cubic-bezier(.22,.8,.2,1)' }); };
+  let cur = 0; const show = i => { cur = i; img.src = `resources/memes/meme (${i}).jpg`; img.alt = `Meme ${i} of ${N}`; num.textContent = i; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) img.animate([{ opacity: 0, transform: 'scale(.96) rotate(-1deg)' }, { opacity: 1, transform: 'none' }], { duration: 400, easing: 'cubic-bezier(.22,.8,.2,1)' }); };
   show((day % N) + 1);
   document.querySelector('[data-meme-roll]').addEventListener('click', () => { let i; do { i = 1 + Math.floor(Math.random() * N); } while (i === cur); show(i); });
 </script>

@@ -11,7 +11,7 @@ document.querySelectorAll('[data-timeline]').forEach(box => {
   const t0 = new Date('2023-07-01'), t1 = new Date('2027-12-31'), now = new Date();
   const W = 1200, L = 0, R = W, rowH = 54, top = 46, H = top + rows.length * rowH + 10;
   const x = d => L + (new Date(d) - t0) / (t1 - t0) * (R - L);
-  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'path__svg', role: 'list', 'aria-label': 'Timeline of studies, jobs and projects from 2023 to 2027' }, box);
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'path__svg', role: 'group', 'aria-label': 'Timeline of studies, jobs and projects from 2023 to 2027' }, box);
   for (let y = 2024; y <= 2027; y++) {
     const xx = x(`${y}-01-01`);
     el('line', { x1: xx, x2: xx, y1: 26, y2: H, class: 'ax', 'stroke-dasharray': '2 6' }, svg);
@@ -22,7 +22,7 @@ document.querySelectorAll('[data-timeline]').forEach(box => {
   el('text', { x: nx + 8, y: 40, 'font-size': 12, 'font-weight': 700, fill: '#f2b84b' }, svg).textContent = 'now';
 
   const bars = rows.map((r, i) => {
-    const g = el('g', { class: 'path__bar', tabindex: 0, role: 'listitem button', 'aria-label': `${r.title}, ${r.when}` }, svg);
+    const g = el('g', { class: 'path__bar', tabindex: 0, role: 'button', 'aria-pressed': 'false', 'aria-label': `${r.title}, ${r.when}` }, svg);
     const y = top + i * rowH, xs = x(r.from), xe = x(r.to || '2027-12-31');
     const w = Math.max(18, xe - xs);
     el('rect', { x: xs, y: y + 8, width: w, height: 30, rx: 15, fill: r.color, opacity: r.planned ? .28 : 1, stroke: r.planned ? r.color : 'none', 'stroke-dasharray': r.planned ? '5 5' : 'none', 'stroke-width': 1.5 }, g);
@@ -39,7 +39,7 @@ document.querySelectorAll('[data-timeline]').forEach(box => {
     return g;
   });
   function select(i) {
-    bars.forEach((b, j) => b.classList.toggle('is-on', i === j));
+    bars.forEach((b, j) => { b.classList.toggle('is-on', i === j); b.setAttribute('aria-pressed', i === j); });
     if (!detail) return;
     const r = rows[i];
     detail.innerHTML = '';
@@ -88,7 +88,7 @@ document.querySelectorAll('[data-seedhead]').forEach(box => {
     const col = areas[t.ai].color;
     const sp = el('line', { x1: c + Math.cos(ang) * 34, y1: c + Math.sin(ang) * 34, x2: x, y2: y, stroke: col, 'stroke-width': 1.2, opacity: .55, class: 'spoke', 'data-a': t.ai }, spokes);
     // a little parachute at the end of each spoke
-    const g = el('g', { class: 'tool', tabindex: 0, 'data-a': t.ai, role: 'img', 'aria-label': t.name }, tools);
+    const g = el('g', { class: 'tool', 'data-a': t.ai, 'aria-hidden': 'true' }, tools);
     el('circle', { cx: x, cy: y, r: 24, fill: '#f3ecdf' }, g);
     if (t.icon) el('image', { href: t.icon, x: x - 15, y: y - 15, width: 30, height: 30 }, g);
     else el('text', { x, y: y + 5, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#0c1320' }, g).textContent = t.name.slice(0, 3);
