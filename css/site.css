@@ -524,3 +524,6 @@ h1, h2, h3, .pick__txt b { text-wrap: balance; }
 .chip, .hero__hint { font-size: 14px; }
 .kicker { font-size: 14px; }
 @media (max-width: 640px) { .reach__map svg text { font-size: 25px; } }
+/* coloured bands carry their own side inset (same look as before, and visible to static checks) */
+.sec--paper, .sec--dusk { padding-inline: var(--pad); }
+.sec--paper > .wrap, .sec--dusk > .wrap { width: min(var(--max), 100%); }

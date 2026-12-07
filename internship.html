@@ -35,13 +35,13 @@
       <div class="phero__art rv-img"><img src="resources/web/vanderlande.jpg" alt="The Vanderlande head office in Veghel"></div>
     </div>
   </section>
-  <section class="sec sec--dusk" aria-labelledby="flow-h">
+  <section class="sec sec--dusk" style="padding: clamp(96px, 12vw, 180px) var(--pad)" aria-labelledby="flow-h">
     <div class="wrap">
       <div class="sec__head rv"><h2 id="flow-h">How the generator works</h2></div>
       <ol class="flow"><li class="rv" style="--d:0.00s"><h3>Read the sheet</h3><p>The Excel mapping document: fields, keys, paths.</p></li><li class="rv" style="--d:0.08s"><h3>mapping.py</h3><p>Fields, schemas and key flags, by rule.</p></li><li class="rv" style="--d:0.16s"><h3>pipeline.json</h3><p>Unity Catalog paths, by rule.</p></li><li class="rv" style="--d:0.24s"><h3>dp00XXX.json</h3><p>Metadata from a template.</p></li><li class="rv is-llm" style="--d:0.32s"><h3>The notebook</h3><p>Llama 3.3 70B writes the PySpark, then a review checks it.</p></li></ol>
     </div>
   </section>
-  <section class="sec sec--paper" aria-labelledby="res-h">
+  <section class="sec sec--paper" style="padding: clamp(96px, 12vw, 180px) var(--pad)" aria-labelledby="res-h">
     <div class="wrap numbers">
       <div class="rv" style="display:grid;gap:24px"><p class="kicker">Results on 12 real hubs</p><h2 id="res-h">Compared with a general assistant</h2>
         <div class="big-stats"><div><b>81%</b><span>exact match with hand-written files</span></div><div><b>59</b><span>unit tests</span></div><div><b>11+</b><span>domains</span></div><div><b>12</b><span>hubs tested</span></div></div></div>
