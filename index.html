@@ -57,7 +57,7 @@
       </div>
       <div class="hero__hint">
         <span>Drag across the dandelion · <b data-seed-count>230</b> seeds left</span>
-        <span class="hero__actions"><button class="btn btn--ghost" type="button" data-blow>Blow</button><button class="btn btn--ghost" type="button" data-regrow>Regrow</button></span>
+        <span class="hero__actions"><button class="btn btn--ghost" type="button" data-blow>Blow</button><button class="btn btn--ghost" type="button" data-regrow>Regrow</button><button class="btn btn--ghost" type="button" data-pause aria-pressed="false">Pause</button></span>
       </div>
     </div>
   </section>
@@ -176,7 +176,7 @@
           <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required><p class="field__err" id="f-name-err" hidden>Write your name.</p></div>
           <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required><p class="field__err" id="f-email-err" hidden>Write an email with an @, like name@example.com.</p></div>
         </div>
-        <div class="field"><label for="f-subject">Subject</label><input id="f-subject" name="subject" required><p class="field__err" id="f-subject-err" hidden>Write what it is about.</p></div>
+        <div class="field"><label for="f-subject">Subject</label><input id="f-subject" name="subject" autocomplete="off" required><p class="field__err" id="f-subject-err" hidden>Write what it is about.</p></div>
         <div class="field"><label for="f-message">Message</label><textarea id="f-message" name="message" required></textarea><p class="field__err" id="f-message-err" hidden>Write a few words.</p></div>
         <div><button class="btn" type="submit">Send the message <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button></div>
         <p class="form__status" data-status role="status"></p>

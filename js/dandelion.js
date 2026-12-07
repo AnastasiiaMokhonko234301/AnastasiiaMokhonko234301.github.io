@@ -14,6 +14,8 @@ async function start(host) {
   const countEl = document.querySelector('[data-seed-count]');
   const blowBtn = document.querySelector('[data-blow]');
   const regrowBtn = document.querySelector('[data-regrow]');
+  const pauseBtn = document.querySelector('[data-pause]');
+  let paused = false;
 
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
@@ -113,7 +115,7 @@ async function start(host) {
     pointer.x = x; pointer.y = y; pointer.nx = (x / W) * 2 - 1; pointer.ny = -(y / H) * 2 + 1; pointer.has = true;
   }
   canvas.addEventListener('pointermove', e => { setPointer(e); if (pointer.down) blowAt(pointer.x, pointer.y, 110, 0.55); wake(); });
-  canvas.addEventListener('pointerdown', e => { setPointer(e); pointer.down = true; canvas.classList.add('is-blowing'); blowAt(pointer.x, pointer.y, 130, 0.9); wake(); });
+  canvas.addEventListener('pointerdown', e => { if (paused) setPaused(false); setPointer(e); pointer.down = true; canvas.classList.add('is-blowing'); blowAt(pointer.x, pointer.y, 130, 0.9); wake(); });
   const up_ = () => { pointer.down = false; canvas.classList.remove('is-blowing'); };
   addEventListener('pointerup', up_); canvas.addEventListener('pointerleave', () => { pointer.has = false; up_(); });
 
@@ -159,8 +161,10 @@ async function start(host) {
     head.add(s.g); s.g.position.set(0, 0, 0); s.g.quaternion.copy(s.q); s.g.scale.setScalar(0.001);
     s.g.children[0].material = seedMat;
   }
-  blowBtn?.addEventListener('click', gust);
-  regrowBtn?.addEventListener('click', regrow);
+  const setPaused = v => { paused = v; if (pauseBtn) { pauseBtn.setAttribute('aria-pressed', v); pauseBtn.textContent = v ? 'Play' : 'Pause'; } if (!v) wake(); };
+  pauseBtn?.addEventListener('click', () => setPaused(!paused));
+  blowBtn?.addEventListener('click', () => { setPaused(false); gust(); });
+  regrowBtn?.addEventListener('click', () => { setPaused(false); regrow(); });
 
   /* ---- words that ride on a few seeds */
   const labels = []; let wi = Math.floor(Math.random() * words.length);
@@ -227,11 +231,11 @@ async function start(host) {
     if (!regrowing && seeds.filter(s => !s.free).length < total * 0.12) { regrowing = true; setTimeout(() => { regrow(); regrowing = false; }, 1800); }
 
     renderer.render(scene, camera);
-    if (visible && (!reduce || moving || pointer.has)) raf = requestAnimationFrame(frame);
+    if (visible && !paused && (!reduce || moving || pointer.has)) raf = requestAnimationFrame(frame);
   }
   const UPRIGHT = new THREE.Quaternion();
   function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
-  function wake() { if (!raf && visible) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function wake() { if (!raf && visible && !paused) { last = performance.now(); raf = requestAnimationFrame(frame); } }
 
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); }).observe(host);
   document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) wake(); });
