@@ -64,7 +64,7 @@ document.querySelectorAll('[data-bars]').forEach(box => {
     el('text', { x: lx, y: y + 38, 'font-size': 13, opacity: .6 }, svg).textContent = r.metric;
     el('rect', { x: bx, y: y + 48, width: bw, height: 10, rx: 5, fill: 'rgb(243 236 223 / .08)' }, svg);
     el('rect', { x: bx, y: y + 48, width: bw * r.value / 100, height: 10, rx: 5, fill: r.color || '#f2b84b', class: 'bar-in', style: `--d:${i * 0.12}s` }, svg);
-    el('text', { x: W, y: y + 58, 'font-size': 30, 'text-anchor': 'end', 'font-family': 'Fraunces, serif' }, svg).textContent = r.label ?? `${r.value}%`;
+    el('text', { x: W, y: y + 58, 'font-size': 30, 'text-anchor': 'end', 'font-family': 'Spectral, serif' }, svg).textContent = r.label ?? `${r.value}%`;
   });
 });
 
