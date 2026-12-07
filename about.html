@@ -1,694 +1,83 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Me - Anastasiia Mokhonko</title>
-    <meta name="description" content="Learn more about Anastasiia Mokhonko - Data Science & AI Student, machine learning enthusiast, and problem solver.">
-    
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        charcoal: '#2C2C2C',
-                        sage: '#7A8471',
-                        cream: '#F5F3F0',
-                        terracotta: '#C4A484',
-                        bluegray: '#8B9DC3'
-                    },
-                    fontFamily: {
-                        'display': ['Inter', 'sans-serif'],
-                        'body': ['Inter', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
-    
-    <style>
-        .gradient-text {
-            background: linear-gradient(135deg, #7A8471, #8B9DC3, #C4A484);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .glass-effect {
-            backdrop-filter: blur(10px);
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-        
-        .floating-element {
-            animation: float 6s ease-in-out infinite;
-        }
-        
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-        }
-        
-        .scroll-reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
-        }
-        
-        .scroll-reveal.revealed {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        
-        .timeline-line::before {
-            content: '';
-            position: absolute;
-            left: 50%;
-            top: 0;
-            bottom: 0;
-            width: 3px;
-            background: linear-gradient(135deg, #7A8471, #8B9DC3);
-            transform: translateX(-50%);
-            border-radius: 2px;
-        }
-        
-        .timeline-item {
-            position: relative;
-        }
-        
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: 50%;
-            top: 2rem;
-            width: 16px;
-            height: 16px;
-            background: #7A8471;
-            border: 3px solid white;
-            border-radius: 50%;
-            transform: translateX(-50%);
-            z-index: 10;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        }
-        
-        @media (max-width: 768px) {
-            .timeline-line::before {
-            left: 24px;
-            }
-            
-            .timeline-item::before {
-            left: 24px;
-            }
-            
-            .timeline-content-mobile {
-            margin-left: 3rem;
-            }
-        }
-
-        @media (max-width: 1024px) {
-            .lg\:w-1\/4, .lg\:w-3\/4 {
-            width: 100% !important;
-            }
-            
-            .lg\:text-right {
-            text-align: left !important;
-            }
-            
-            .lg\:pr-8, .lg\:pl-8 {
-            padding-left: 0 !important;
-            padding-right: 0 !important;
-            }
-        }
-        
-        .hero-bg {
-            background: linear-gradient(135deg, rgba(245,243,240,0.95) 0%, rgba(250,250,250,0.95) 100%);
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About · Anastasiia Mokhonko</title>
+<meta name="description" content="Data Science & AI student at BUas, living in Amsterdam: trustworthy analytics, privacy by design, explainable AI.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About · Anastasiia Mokhonko">
+<meta property="og:description" content="Data Science & AI student at BUas, living in Amsterdam: trustworthy analytics, privacy by design, explainable AI.">
+<meta property="og:image" content="https://anastasiiamokhonko234301.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0c1320">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,400&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js');if(sessionStorage.getItem('am-intro'))document.documentElement.classList.add('no-intro')</script>
 </head>
-<body class="font-body bg-gray-50 text-charcoal">
-    <!-- Navigation -->
-    <nav class="fixed top-0 w-full z-50 glass-effect">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <div class="flex-shrink-0">
-                    <a href="index.html" class="text-xl font-bold gradient-text">Anastasiia Mokhonko</a>
-                </div>
-                <div class="hidden md:block">
-                    <div class="ml-10 flex items-baseline space-x-8">
-                        <a href="index.html#home" class="text-charcoal hover:text-sage transition-colors duration-300">Home</a>
-                        <a href="index.html#projects" class="text-charcoal hover:text-sage transition-colors duration-300">Projects</a>
-                        <a href="index.html#skills" class="text-charcoal hover:text-sage transition-colors duration-300">Skills</a>
-                        <a href="certificates.html" class="text-charcoal hover:text-sage transition-colors duration-300">Certificates</a>
-                        <a href="about.html" class="text-sage font-semibold">About me</a>
-                        <a href="index.html#contact" class="text-charcoal hover:text-sage transition-colors duration-300">Contact</a>
-                    </div>
-                </div>
-                <div class="md:hidden">
-                    <button id="mobile-menu-btn" class="text-charcoal hover:text-sage">
-                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </div>
-        <div id="mobile-menu" class="md:hidden hidden glass-effect">
-            <div class="px-2 pt-2 pb-3 space-y-1">
-                <a href="index.html#home" class="block px-3 py-2 text-charcoal hover:text-sage">Home</a>
-                <a href="index.html#projects" class="block px-3 py-2 text-charcoal hover:text-sage">Projects</a>
-                <a href="index.html#skills" class="block px-3 py-2 text-charcoal hover:text-sage">Skills</a>
-                <a href="certificates.html" class="block px-3 py-2 text-charcoal hover:text-sage">Certificates</a>
-                <a href="about.html" class="block px-3 py-2 text-sage font-semibold">About me</a>
-                <a href="index.html#contact" class="block px-3 py-2 text-charcoal hover:text-sage">Contact</a>
-            </div>
-        </div>
-    </nav>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="index.html" aria-label="Anastasiia Mokhonko, home"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M16 30V14"/><path d="M16 14 8 5M16 14l-4-10M16 14V3M16 14l4-10M16 14l8-9M16 14 5 9M16 14l11-5"/><circle cx="16" cy="30" r="1.6" fill="#f2b84b" stroke="none"/></svg><span>Anastasiia</span></a>
+    <nav class="nav__links" id="menu" aria-label="Main"><a href="index.html">Home</a><a href="work.html">Work</a><a href="toolkit.html">Toolkit</a><a href="about.html" aria-current="page">About</a><a href="certificates.html">Certificates</a></nav>
+    <a class="btn nav__cta" href="index.html#contact">Get in touch</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+  <section class="phero" aria-labelledby="ph-h">
+    <div class="wrap phero__grid">
+      <div class="rv"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">About</span></nav><p class="kicker">Amsterdam · graduating 2027</p><h1 id="ph-h">Hi, I'm Anastasiia</h1><p class="lead">Data Science &amp; AI student at BUas, living in Amsterdam. I care about what the data can honestly support.</p><div class="hero__actions"><a class="btn" href="https://raw.githubusercontent.com/AnastasiiaMokhonko234301/portfolio_projects/main/Resume_Anastasiia_Mokhonko.pdf">Download the resume</a><a class="btn btn--ghost" href="https://www.linkedin.com/in/anastasiia-mokhonko/">LinkedIn</a></div></div>
+      <div class="phero__art rv-img"><img src="resources/web/portrait.jpg" alt="Portrait of Anastasiia Mokhonko"></div>
+    </div>
+  </section>
+  <section class="sec" style="padding-top:0" aria-label="Photographs of the work">
+    <div class="wrap"><div class="strip"><figure class="rv-img" style="--d:0.00s"><img src="resources/web/root-segmentation.jpg" alt="Plant roots in a lab dish" loading="lazy"></figure><figure class="rv-img" style="--d:0.06s"><img src="resources/nature/photo-f190957966-960.jpg" alt="A single dandelion seed" loading="lazy"></figure><figure class="rv-img" style="--d:0.12s"><img src="resources/web/leaf-disease.jpg" alt="Potato leaves" loading="lazy"></figure><figure class="rv-img" style="--d:0.18s"><img src="resources/web/nac-football.jpg" alt="A stadium under floodlights" loading="lazy"></figure><figure class="rv-img" style="--d:0.24s"><img src="resources/nature/photo-f77659032-500.jpg" alt="A dandelion head up close" loading="lazy"></figure><figure class="rv-img" style="--d:0.30s"><img src="resources/web/vanderlande.jpg" alt="The Vanderlande office" loading="lazy"></figure><figure class="rv-img" style="--d:0.36s"><img src="resources/web/traffic-prediction.jpg" alt="A motorway from above" loading="lazy"></figure></div></div>
+  </section>
+  <section class="sec sec--paper" style="padding: clamp(96px, 12vw, 180px) var(--pad)" aria-labelledby="val-h">
+    <div class="wrap">
+      <div class="sec__head rv"><h2 id="val-h">How I work</h2></div>
+      <div class="values"><article class="value rv" style="--d:0.00s"><svg viewBox="0 0 56 56" fill="none" stroke="#b4761a" stroke-width="2"><rect x="6" y="30" width="8" height="20" rx="2"/><rect x="24" y="18" width="8" height="32" rx="2"/><rect x="42" y="8" width="8" height="42" rx="2"/></svg><h3>Numbers that agree</h3><p class="muted">Metric definitions that hold when two teams compare.</p></article><article class="value rv" style="--d:0.08s"><svg viewBox="0 0 56 56" fill="none" stroke="#b4761a" stroke-width="2"><path d="M28 6 46 13v14c0 11-8 19-18 23C18 46 10 38 10 27V13z"/><path d="m20 28 6 6 11-12"/></svg><h3>Privacy built in</h3><p class="muted">GDPR and the EU AI Act from the first design, not bolted on.</p></article><article class="value rv" style="--d:0.16s"><svg viewBox="0 0 56 56" fill="none" stroke="#b4761a" stroke-width="2"><rect x="12" y="6" width="32" height="44" rx="4"/><path d="M19 18h18M19 26h18M19 34h11"/></svg><h3>Limits written down</h3><p class="muted">Assumptions and limits on paper, not quietly absorbed.</p></article><article class="value rv" style="--d:0.24s"><svg viewBox="0 0 56 56" fill="none" stroke="#b4761a" stroke-width="2"><circle cx="28" cy="20" r="9"/><path d="M10 50c2-10 9-15 18-15s16 5 18 15"/></svg><h3>A human checks</h3><p class="muted">Explainable models, and a person where the output matters.</p></article></div>
+    </div>
+  </section>
+  <section class="sec sec--dusk" style="padding: clamp(96px, 12vw, 180px) var(--pad)" id="path" aria-labelledby="path-h">
+    <div class="wrap">
+      <div class="sec__head sec__head--split rv"><div><h2 id="path-h">Timeline</h2></div><p class="muted">Click a bar to open it.</p></div>
+      <div class="path rv"><div class="path__scroller" data-timeline="path-data" data-detail="#path-detail"></div><div class="path__detail" id="path-detail" aria-live="polite"></div></div>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="where-h">
+    <div class="wrap split">
+      <div class="rv" style="display:grid;gap:24px"><h2 id="where-h">Based in Amsterdam</h2>
+        <p class="lead">On site anywhere in the Netherlands. Remote for teams around the world.</p>
+        <div class="hero__actions"><a class="btn" href="index.html#contact">Get in touch</a></div></div>
+      <div class="pic rv-img" style="aspect-ratio:4/3"><img src="resources/nature/photo-f9819749-960.jpg" alt="A full dandelion seed head" loading="lazy"></div>
+    </div>
+  </section>
+</main>
+<a class="next" href="certificates.html">
+  <div class="wrap"><div><span>Next page</span><b>Certificates</b></div><i class="next__circle"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></div>
+</a>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M16 30V14"/><path d="M16 14 8 5M16 14l-4-10M16 14V3M16 14l4-10M16 14l8-9M16 14 5 9M16 14l11-5"/><circle cx="16" cy="30" r="1.6" fill="#f2b84b" stroke="none"/></svg><span>Anastasiia Mokhonko</span></a>
+        <p class="muted" style="margin-top:14px;max-width:34ch">Data Science &amp; AI, Amsterdam. On site in the Netherlands, remote worldwide.</p></div>
+      <div><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="internship.html">Vanderlande case</a></li><li><a href="toolkit.html">Toolkit</a></li><li><a href="about.html">About</a></li><li><a href="certificates.html">Certificates</a></li></ul></div>
+      <div><h4>Find me</h4><ul><li><a href="https://www.linkedin.com/in/anastasiia-mokhonko/">LinkedIn</a></li><li><a href="https://github.com/AnastasiiaMokhonko234301">GitHub</a></li><li><a href="https://raw.githubusercontent.com/AnastasiiaMokhonko234301/portfolio_projects/main/Resume_Anastasiia_Mokhonko.pdf">Resume (PDF)</a></li><li><a href="mailto:mohonko.anastasia@gmail.com">Email</a></li></ul></div>
+      <div><h4>Extra</h4><ul><li><a href="toolkit.html#meadow">The meadow game</a></li><li><a href="memes.html">Meme of the day</a></li></ul></div>
+    </div>
+    <div class="foot__legal"><span>&copy; <span data-year>2026</span> Anastasiia Mokhonko</span><span>Product names and logos belong to their owners</span></div>
+    <p class="credits">Dandelion photographs from Wikimedia Commons: Avenue (CC BY-SA 4.0), th_norge (CC BY 4.0), Jakub Fryš (CC BY-SA 4.0).</p>
+  </div>
+</footer>
 
-    <!-- Hero Section -->
-    <section class="hero-bg min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="flex items-center justify-between lg:flex-row flex-col gap-12 lg:gap-16">
-                <!-- Left Content -->
-                <div class="flex-1 lg:text-left text-center">
-                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
-                        <span class="text-charcoal">About </span>
-                        <span class="text-sage italic">Me</span>
-                    </h1>
-                    
-                    <p class="text-2xl md:text-3xl font-medium text-bluegray mb-8">
-                        Data Science & AI Student | Problem Solver | Innovation Enthusiast
-                    </p>
-
-                    <div class="mb-8">
-                        <p class="text-lg md:text-xl text-gray-600 leading-relaxed max-w-2xl lg:mx-0 mx-auto">
-                            Passionate about leveraging artificial intelligence and machine learning to create 
-                            meaningful solutions that drive real-world impact across diverse industries.
-                        </p>
-                    </div>
-
-                    <!-- CTA Button -->
-                    <div class="lg:text-left text-center">
-                        <a href="#my-journey" class="inline-flex items-center space-x-2 bg-sage text-white px-8 py-4 rounded-full hover:bg-opacity-90 transition-all duration-300 transform hover:scale-105 shadow-lg">
-                            <span class="font-medium">Discover My Story</span>
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Right Content - Profile Image -->
-                <div class="flex-shrink-0 relative">
-                    <div class="floating-element relative">
-                        <img src="resources/profile-photo.jpg" alt="Anastasiia Mokhonko" class="w-80 h-80 lg:w-96 lg:h-96 rounded-full object-cover border-8 border-white shadow-2xl">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Personal Story Section -->
-    <section id="my-journey" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div class="scroll-reveal">
-                    <h2 class="text-4xl md:text-5xl font-bold mb-8 gradient-text">My Path to AI</h2>
-                    <div class="space-y-6 text-gray-600 leading-relaxed">
-                        <p>
-                            My journey into Data Science and AI began with a fascination for how technology 
-                            can solve complex real-world problems. Currently pursuing my degree at 
-                            <strong class="text-sage">Breda University of Applied Sciences</strong>, I've immersed myself in 
-                            the rapidly evolving world of artificial intelligence and machine learning.
-                        </p>
-                        <p>
-                            As an <strong class="text-sage">elected student representative</strong> on the Degree Programme Committee, 
-                            I actively worked with faculty to improve the Data Science & AI programme, ensuring 
-                            it meets both industry standards and student needs. This role has strengthened my 
-                            leadership skills and deepened my understanding of educational excellence.
-                        </p>
-                        <p>
-                            Through various projects with organizations like <strong class="text-sage">NAC Breda</strong>, 
-                            <strong class="text-sage">ANWB</strong>, <strong class="text-sage">Content Intelligence Agency</strong>, 
-                            <strong class="text-sage">NPEC Netherlands Plant Eco-phenotyping Centre</strong>, and 
-                            <strong class="text-sage">DigiWerkPlaats</strong>, I've gained hands-on experience delivering 
-                            production-ready solutions that create measurable business impact.
-                        </p>
-                        <p>
-                            I believe programming is a form of art - where logic meets creativity to craft elegant 
-                            solutions. My approach combines technical expertise with clear communication and 
-                            comprehensive documentation, enabling me to bridge the gap between complex AI concepts 
-                            and practical business applications.
-                        </p>
-                    </div>
-                </div>
-                
-                <div class="scroll-reveal lg:order-last">
-                    <div class="relative">
-                        <div class="aspect-w-4 aspect-h-5">
-                            <img src="resources/hero-bg.jpg" alt="Working Environment" class="rounded-2xl shadow-2xl object-cover w-full h-96">
-                        </div>
-                        <div class="absolute -bottom-4 -right-4 bg-sage text-white px-6 py-4 rounded-2xl shadow-lg">
-                            <div class="text-center">
-                                <div class="text-2xl font-bold">20+</div>
-                                <div class="text-sm opacity-90">Certifications</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Values Section -->
-    <section class="py-20 bg-cream">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 scroll-reveal">
-                <h2 class="text-4xl md:text-5xl font-bold mb-6 gradient-text">My Values & Approach</h2>
-                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-                    The principles that guide my work and professional development
-                </p>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 hover:transform hover:-translate-y-2 scroll-reveal">
-                    <div class="w-16 h-16 bg-gradient-to-br from-sage to-bluegray rounded-full flex items-center justify-center mb-6 mx-auto">
-                        <i class="fas fa-lightbulb text-2xl text-white"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-charcoal mb-4 text-center">Innovation & Creativity</h3>
-                    <p class="text-gray-600 text-center leading-relaxed">
-                        I believe in pushing boundaries and exploring novel approaches to solve 
-                        complex problems. Every challenge is an opportunity to think creatively 
-                        and develop innovative solutions.
-                    </p>
-                </div>
-                
-                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 hover:transform hover:-translate-y-2 scroll-reveal">
-                    <div class="w-16 h-16 bg-gradient-to-br from-bluegray to-terracotta rounded-full flex items-center justify-center mb-6 mx-auto">
-                        <i class="fas fa-users text-2xl text-white"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-charcoal mb-4 text-center">Collaboration & Communication</h3>
-                    <p class="text-gray-600 text-center leading-relaxed">
-                        Complex problems require diverse perspectives. I value clear communication 
-                        and collaborative teamwork, making technical concepts accessible to 
-                        all stakeholders.
-                    </p>
-                </div>
-                
-                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 hover:transform hover:-translate-y-2 scroll-reveal">
-                    <div class="w-16 h-16 bg-gradient-to-br from-terracotta to-sage rounded-full flex items-center justify-center mb-6 mx-auto">
-                        <i class="fas fa-chart-line text-2xl text-white"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-charcoal mb-4 text-center">Continuous Learning</h3>
-                    <p class="text-gray-600 text-center leading-relaxed">
-                        The field of AI evolves rapidly, and I'm committed to staying current 
-                        with the latest technologies, methodologies, and best practices through 
-                        ongoing education and certification.
-                    </p>
-                </div>
-                
-                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 hover:transform hover:-translate-y-2 scroll-reveal">
-                    <div class="w-16 h-16 bg-gradient-to-br from-sage to-bluegray rounded-full flex items-center justify-center mb-6 mx-auto">
-                        <i class="fas fa-bullseye text-2xl text-white"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-charcoal mb-4 text-center">Results-Oriented</h3>
-                    <p class="text-gray-600 text-center leading-relaxed">
-                        While I enjoy the theoretical aspects of AI, my focus is always on 
-                        delivering practical, measurable results that create real value 
-                        for organizations and users.
-                    </p>
-                </div>
-                
-                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 hover:transform hover:-translate-y-2 scroll-reveal">
-                    <div class="w-16 h-16 bg-gradient-to-br from-bluegray to-terracotta rounded-full flex items-center justify-center mb-6 mx-auto">
-                        <i class="fas fa-balance-scale text-2xl text-white"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-charcoal mb-4 text-center">Ethical AI</h3>
-                    <p class="text-gray-600 text-center leading-relaxed">
-                        I believe in developing AI solutions that are transparent, fair, and 
-                        beneficial to society. Ethical considerations are integral to every 
-                        project I undertake.
-                    </p>
-                </div>
-                
-                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 hover:transform hover:-translate-y-2 scroll-reveal">
-                    <div class="w-16 h-16 bg-gradient-to-br from-terracotta to-sage rounded-full flex items-center justify-center mb-6 mx-auto">
-                        <i class="fas fa-globe text-2xl text-white"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-charcoal mb-4 text-center">Global Impact</h3>
-                    <p class="text-gray-600 text-center leading-relaxed">
-                        My goal is to contribute to projects that have positive global impact, 
-                        whether through advancing healthcare, improving sustainability, or 
-                        enhancing quality of life.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Timeline -->
-    <section class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 scroll-reveal">
-                <h2 class="text-4xl md:text-5xl font-bold mb-6 gradient-text leading-tight">Professional Journey</h2>
-                <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-                    Key milestones and experiences that shaped my expertise
-                </p>
-            </div>
-            
-            <div class="max-w-4xl mx-auto">
-                <!-- Timeline Item 1: Vanderlande Internship -->
-                <div class="flex flex-col lg:flex-row items-start mb-12 scroll-reveal">
-                    <div class="lg:w-1/4 mb-4 lg:mb-0 lg:text-right lg:pr-8">
-                        <div class="bg-green-500 text-white px-4 py-2 rounded-full inline-block text-sm font-semibold whitespace-nowrap">
-                            Feb 2026 - Present
-                        </div>
-                    </div>
-                    <div class="lg:w-3/4 lg:pl-8 border-l-4 border-green-500 pl-6 lg:pl-8">
-                        <h3 class="text-2xl font-bold text-charcoal mb-2 leading-tight">Data Science & AI Intern</h3>
-                        <h4 class="text-lg text-bluegray font-medium mb-4 leading-relaxed">Vanderlande - Veghel, Netherlands</h4>
-                        <p class="text-gray-600 leading-relaxed">
-                            Currently interning at Vanderlande, a global market leader in future-ready logistics 
-                            solutions. Working on data science and AI projects that optimize warehouse automation 
-                            systems and drive operational efficiency for clients worldwide.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Timeline Item 2 -->
-                <div class="flex flex-col lg:flex-row items-start mb-12 scroll-reveal">
-                    <div class="lg:w-1/4 mb-4 lg:mb-0 lg:text-right lg:pr-8">
-                        <div class="bg-sage text-white px-4 py-2 rounded-full inline-block text-sm font-semibold whitespace-nowrap">
-                            2023 - 2026
-                        </div>
-                    </div>
-                    <div class="lg:w-3/4 lg:pl-8 border-l-4 border-sage pl-6 lg:pl-8">
-                        <h3 class="text-2xl font-bold text-charcoal mb-2 leading-tight">Student Representative</h3>
-                        <h4 class="text-lg text-bluegray font-medium mb-4 leading-relaxed">Breda University of Applied Sciences</h4>
-                        <p class="text-gray-600 leading-relaxed">
-                            Elected to represent students on the Degree Programme Committee, worked 
-                            with faculty to enhance the Data Science & AI curriculum and ensure 
-                            program excellence.
-                        </p>
-                    </div>
-                </div>
-                
-                <!-- Timeline Item 2 -->
-                <div class="flex flex-col lg:flex-row items-start mb-12 scroll-reveal">
-                    <div class="lg:w-1/4 mb-4 lg:mb-0 lg:text-right lg:pr-8">
-                        <div class="bg-sage text-white px-4 py-2 rounded-full inline-block text-sm font-semibold whitespace-nowrap">
-                            2024
-                        </div>
-                    </div>
-                    <div class="lg:w-3/4 lg:pl-8 border-l-4 border-bluegray pl-6 lg:pl-8">
-                        <h3 class="text-2xl font-bold text-charcoal mb-2 leading-tight">Data Science Projects</h3>
-                        <h4 class="text-lg text-bluegray font-medium mb-4 leading-relaxed">Multiple Industry Applications</h4>
-                        <p class="text-gray-600 leading-relaxed">
-                            Delivered diverse AI and machine learning solutions across various sectors, 
-                            from sports analytics to agricultural research, focusing on practical 
-                            implementations that solve real-world challenges.
-                        </p>
-                    </div>
-                </div>
-                
-                <!-- Timeline Item 3 -->
-                <div class="flex flex-col lg:flex-row items-start mb-12 scroll-reveal">
-                    <div class="lg:w-1/4 mb-4 lg:mb-0 lg:text-right lg:pr-8">
-                        <div class="bg-sage text-white px-4 py-2 rounded-full inline-block text-sm font-semibold whitespace-nowrap">
-                            2023 - 2025
-                        </div>
-                    </div>
-                    <div class="lg:w-3/4 lg:pl-8 border-l-4 border-terracotta pl-6 lg:pl-8">
-                        <h3 class="text-2xl font-bold text-charcoal mb-2 leading-tight">Multiple Client Projects</h3>
-                        <h4 class="text-lg text-bluegray font-medium mb-4 leading-relaxed">ANWB, Content Intelligence Agency, NPEC, DigiWerkPlaats, NAC Breda</h4>
-                        <p class="text-gray-600 leading-relaxed">
-                            Completed diverse projects including human trafficking analysis supporting 
-                            UN SDG 16, plant root segmentation for agricultural research, and 
-                            advanced NLP solutions for emotion detection and content analysis.
-                        </p>
-                    </div>
-                </div>
-                
-                <!-- Timeline Item 4 -->
-                <div class="flex flex-col lg:flex-row items-start scroll-reveal">
-                    <div class="lg:w-1/4 mb-4 lg:mb-0 lg:text-right lg:pr-8">
-                        <div class="bg-sage text-white px-4 py-2 rounded-full inline-block text-sm font-semibold whitespace-nowrap">
-                            2023 - Present
-                        </div>
-                    </div>
-                    <div class="lg:w-3/4 lg:pl-8 border-l-4 border-sage pl-6 lg:pl-8">
-                        <h3 class="text-2xl font-bold text-charcoal mb-2 leading-tight">Data Science & AI Studies</h3>
-                        <h4 class="text-lg text-bluegray font-medium mb-4 leading-relaxed">Breda University of Applied Sciences</h4>
-                        <p class="text-gray-600 leading-relaxed">
-                            Pursuing comprehensive education in Data Science and AI, focusing on 
-                            machine learning, computer vision, natural language processing, 
-                            and ethical AI development with strong emphasis on practical applications.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Current Focus -->
-    <section class="py-20 bg-cream">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 scroll-reveal">
-                <h2 class="text-4xl md:text-5xl font-bold mb-6 gradient-text">Current Focus</h2>
-                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-                    What I'm working on and looking forward to
-                </p>
-            </div>
-            
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 hover:transform hover:-translate-y-2 scroll-reveal">
-                    <div class="w-16 h-16 bg-gradient-to-br from-sage to-bluegray rounded-full flex items-center justify-center mb-6 mx-auto">
-                        <i class="fas fa-briefcase text-2xl text-white"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-charcoal mb-4 text-center">Internship at Vanderlande</h3>
-                    <p class="text-gray-600 leading-relaxed">
-                        Currently completing a 20-week internship at <strong class="text-sage">Vanderlande</strong>, 
-                        a global leader in automated material handling systems. Working on real-world data science 
-                        and AI projects that optimize logistics operations and drive innovation in warehouse automation.
-                    </p>
-                    <div class="mt-4 text-center">
-                        <span class="inline-flex items-center text-green-600 text-sm font-medium">
-                            <span class="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></span>
-                            Currently Interning - Feb 2026
-                        </span>
-                    </div>
-                </div>
-                
-                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 hover:transform hover:-translate-y-2 scroll-reveal">
-                    <div class="w-16 h-16 bg-gradient-to-br from-bluegray to-terracotta rounded-full flex items-center justify-center mb-6 mx-auto">
-                        <i class="fas fa-brain text-2xl text-white"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-charcoal mb-4 text-center">Advanced AI Research</h3>
-                    <p class="text-gray-600 leading-relaxed">
-                        Continuing to explore cutting-edge AI applications, particularly in 
-                        medical imaging, computer vision, and natural language processing. 
-                        Currently investigating transformer architectures and their applications 
-                        in multimodal AI systems.
-                    </p>
-                </div>
-                
-                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 hover:transform hover:-translate-y-2 scroll-reveal">
-                    <div class="w-16 h-16 bg-gradient-to-br from-terracotta to-sage rounded-full flex items-center justify-center mb-6 mx-auto">
-                        <i class="fas fa-graduation-cap text-2xl text-white"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-charcoal mb-4 text-center">Professional Development</h3>
-                    <p class="text-gray-600 leading-relaxed">
-                        Strengthening foundational knowledge in data science fundamentals, 
-                        particularly focusing on data preprocessing, quality assessment, and 
-                        advanced statistical analysis to complement my technical project portfolio 
-                        and documentation expertise.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Personal Interests -->
-    <section class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 scroll-reveal">
-                <h2 class="text-4xl md:text-5xl font-bold mb-6 gradient-text">Beyond Data Science</h2>
-                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-                    Personal interests and activities that inspire my work
-                </p>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div class="bg-cream rounded-2xl p-6 hover:shadow-lg transition-all duration-300 hover:transform hover:-translate-y-2 scroll-reveal">
-                    <div class="w-12 h-12 bg-gradient-to-br from-sage to-bluegray rounded-full flex items-center justify-center mb-4 mx-auto">
-                        <i class="fas fa-book-reader text-lg text-white"></i>
-                    </div>
-                    <h4 class="text-lg font-bold text-charcoal mb-3 text-center">Continuous Learning</h4>
-                    <p class="text-gray-600 text-center text-sm leading-relaxed">
-                        Avid reader of AI research papers, technology blogs, and industry publications. 
-                        Always exploring new methodologies and staying current with developments.
-                    </p>
-                </div>
-                
-                <div class="bg-cream rounded-2xl p-6 hover:shadow-lg transition-all duration-300 hover:transform hover:-translate-y-2 scroll-reveal">
-                    <div class="w-12 h-12 bg-gradient-to-br from-bluegray to-terracotta rounded-full flex items-center justify-center mb-4 mx-auto">
-                        <i class="fas fa-users text-lg text-white"></i>
-                    </div>
-                    <h4 class="text-lg font-bold text-charcoal mb-3 text-center">Student Leadership</h4>
-                    <p class="text-gray-600 text-center text-sm leading-relaxed">
-                        Passionate about improving educational experiences and fostering collaboration 
-                        between students and faculty in academic environments.
-                    </p>
-                </div>
-                
-                <div class="bg-cream rounded-2xl p-6 hover:shadow-lg transition-all duration-300 hover:transform hover:-translate-y-2 scroll-reveal">
-                    <div class="w-12 h-12 bg-gradient-to-br from-terracotta to-sage rounded-full flex items-center justify-center mb-4 mx-auto">
-                        <i class="fas fa-globe text-lg text-white"></i>
-                    </div>
-                    <h4 class="text-lg font-bold text-charcoal mb-3 text-center">Global Perspectives</h4>
-                    <p class="text-gray-600 text-center text-sm leading-relaxed">
-                        Interested in how AI can address global challenges and create positive 
-                        social impact across different cultures and communities.
-                    </p>
-                </div>
-                
-                <div class="bg-cream rounded-2xl p-6 hover:shadow-lg transition-all duration-300 hover:transform hover:-translate-y-2 scroll-reveal">
-                    <div class="w-12 h-12 bg-gradient-to-br from-sage to-bluegray rounded-full flex items-center justify-center mb-4 mx-auto">
-                        <i class="fas fa-file-alt text-lg text-white"></i>
-                    </div>
-                    <h4 class="text-lg font-bold text-charcoal mb-3 text-center">Technical Writing</h4>
-                    <p class="text-gray-600 text-center text-sm leading-relaxed">
-                        Strong focus on clear documentation and technical communication, 
-                        making complex AI concepts accessible through comprehensive writing.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact CTA -->
-    <section class="py-20 bg-gradient-to-br from-sage to-bluegray">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center text-white scroll-reveal">
-                <h2 class="text-4xl md:text-5xl font-bold mb-6">Let's Connect</h2>
-                <p class="text-xl mb-8 max-w-3xl mx-auto opacity-90">
-                    I'm always interested in discussing new opportunities, collaborating on interesting 
-                    projects, or simply connecting with fellow data science and AI enthusiasts.
-                </p>
-                <div class="flex flex-col sm:flex-row justify-center gap-4">
-                    <a href="index.html#contact" class="inline-flex items-center space-x-2 bg-white text-sage px-8 py-4 rounded-full hover:bg-opacity-90 transition-all duration-300 transform hover:scale-105 shadow-lg font-medium">
-                        <i class="fas fa-envelope"></i>
-                        <span>Get In Touch</span>
-                    </a>
-                    <a href="https://linkedin.com/in/anastasiia-mokhonko" target="_blank" class="inline-flex items-center space-x-2 bg-transparent border-2 border-white text-white px-8 py-4 rounded-full hover:bg-white hover:text-sage transition-all duration-300 transform hover:scale-105 font-medium">
-                        <i class="fab fa-linkedin-in"></i>
-                        <span>Connect on LinkedIn</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-charcoal text-white py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-                <div class="md:col-span-2">
-                    <h3 class="text-2xl font-bold gradient-text mb-4">Anastasiia Mokhonko</h3>
-                    <p class="text-gray-400 mb-6 max-w-md">
-                        Data Science & AI Student passionate about creating meaningful solutions 
-                        that drive real-world impact through innovative technology.
-                    </p>
-                    <div class="flex space-x-4">
-                        <a href="https://linkedin.com/in/anastasiia-mokhonko" target="_blank" class="w-10 h-10 bg-sage rounded-full flex items-center justify-center hover:bg-opacity-80 transition-colors">
-                            <i class="fab fa-linkedin-in"></i>
-                        </a>
-                        <a href="https://github.com/AnastasiiaMokhonko234301" target="_blank" class="w-10 h-10 bg-sage rounded-full flex items-center justify-center hover:bg-opacity-80 transition-colors">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="mailto:mohonko.anastasia@gmail.com" class="w-10 h-10 bg-sage rounded-full flex items-center justify-center hover:bg-opacity-80 transition-colors">
-                            <i class="fas fa-envelope"></i>
-                        </a>
-                    </div>
-                </div>
-                
-                <div>
-                    <h4 class="text-lg font-semibold mb-4">Navigation</h4>
-                    <ul class="space-y-2 text-gray-400">
-                        <li><a href="index.html#home" class="hover:text-sage transition-colors">Home</a></li>
-                        <li><a href="about.html" class="hover:text-sage transition-colors">About</a></li>
-                        <li><a href="index.html#projects" class="hover:text-sage transition-colors">Projects</a></li>
-                        <li><a href="certificates.html" class="hover:text-sage transition-colors">Certificates</a></li>
-                        <li><a href="index.html#contact" class="hover:text-sage transition-colors">Contact</a></li>
-                    </ul>
-                </div>
-                
-                <div>
-                    <h4 class="text-lg font-semibold mb-4">Connect</h4>
-                    <ul class="space-y-2 text-gray-400">
-                        <li><a href="https://linkedin.com/in/anastasiia-mokhonko" target="_blank" class="hover:text-sage transition-colors">LinkedIn</a></li>
-                        <li><a href="https://github.com/AnastasiiaMokhonko234301" target="_blank" class="hover:text-sage transition-colors">GitHub</a></li>
-                        <li><a href="mailto:mohonko.anastasia@gmail.com" class="hover:text-sage transition-colors">Email</a></li>
-                    </ul>
-                </div>
-            </div>
-            
-            <div class="border-t border-gray-700 mt-12 pt-8 text-center text-gray-400">
-                <p>© 2025 Anastasiia Mokhonko. All rights reserved. Built with passion for data science and AI.</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Scripts -->
-    <script>
-        // Scroll reveal animation
-        function scrollReveal() {
-            const reveals = document.querySelectorAll('.scroll-reveal');
-            
-            reveals.forEach(reveal => {
-                const windowHeight = window.innerHeight;
-                const elementTop = reveal.getBoundingClientRect().top;
-                const elementVisible = 150;
-                
-                if (elementTop < windowHeight - elementVisible) {
-                    reveal.classList.add('revealed');
-                }
-            });
-        }
-
-        window.addEventListener('scroll', scrollReveal);
-        scrollReveal(); // Check on page load
-
-        // Mobile menu toggle
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                    // Close mobile menu if open
-                    mobileMenu.classList.add('hidden');
-                }
-            });
-        });
-    </script>
+<script type="module" src="js/site.js"></script>
+<script type="application/json" id="path-data">[{"short": "BUas, Data Science & AI", "title": "Data Science & AI at Breda University of Applied Sciences", "when": "2023 to 2027", "from": "2023-09-01", "to": "2027-07-01", "color": "#8fb3d9", "text": "The degree behind everything here: computer vision, NLP, explainable AI and a lot of Python. Graduating in 2027.", "img": "resources/web/portrait.jpg", "link": "about.html", "cta": "About me"}, {"short": "Student representative", "title": "Student representative, Degree Programme Committee", "when": "2023 to 2026", "from": "2023-10-01", "to": "2026-06-30", "color": "#9db58a", "text": "Elected to the committee, working with staff to shape the Data Science & AI programme.", "img": "resources/nature/photo-f77659032-500.jpg"}, {"short": "Client projects", "title": "Eight client projects at BUas", "when": "2023 to 2025", "from": "2023-11-01", "to": "2025-07-01", "color": "#e3876f", "text": "ANWB, NAC Breda, NPEC, Content Intelligence Agency, DigiWerkPlaats: models and analyses for real organisations.", "img": "resources/web/nac-football.jpg", "link": "work.html", "cta": "See the projects"}, {"short": "Vanderlande", "title": "Data science intern at Vanderlande", "when": "February to June 2026", "from": "2026-02-01", "to": "2026-06-30", "color": "#f3ecdf", "text": "Built an LLM tool on Databricks that writes the four files of a Data Hub: 81% exact match, 7 to 10 hours saved per hub.", "img": "resources/web/vanderlande.jpg", "link": "internship.html", "cta": "Read the case"}, {"short": "KRAFTON", "title": "Publishing Analytics & AI Workflow Intern at KRAFTON", "when": "2026, now", "from": "2026-10-01", "to": null, "color": "#f2b84b", "start": true, "text": "One dashboard in place of reports spread over tools and exports, in TypeScript, Next.js and Prisma; data in through REST APIs and MCP servers.", "img": "resources/nature/photo-f190957966-500.jpg"}, {"short": "Scaler Global", "title": "Data & Insights at Scaler Global", "when": "Next", "from": "2027-02-01", "to": "2027-12-31", "color": "#f2b84b", "planned": true, "text": "The next role, in data and insights.", "img": "resources/nature/photo-f9819749-500.jpg"}, {"short": "Research paper", "title": "An academic research paper", "when": "Coming up", "from": "2027-01-15", "to": "2027-07-01", "color": "#8fb3d9", "planned": true, "text": "Research written up as a paper in the final year of the degree.", "img": "resources/nature/photo-f180433485-500.jpg"}]</script>
+<script type="module" src="js/charts.js"></script>
 </body>
 </html>

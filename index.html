@@ -1,1681 +1,209 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anastasiia Mokhonko - Data Science & AI Portfolio</title>
-    <meta name="description" content="Professional portfolio of Anastasiia Mokhonko, Data Science & AI student with expertise in ML, Computer Vision, and NLP. Real client projects and technical solutions.">
-    
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Core Libraries -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        charcoal: '#2C2C2C',
-                        sage: '#7A8471',
-                        cream: '#F5F3F0',
-                        terracotta: '#C4A484',
-                        bluegray: '#8B9DC3'
-                    },
-                    fontFamily: {
-                        'display': ['Inter', 'sans-serif'],
-                        'body': ['Inter', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
-    
-    <style>
-        .hero-bg {
-            background: linear-gradient(135deg, rgba(245,243,240,0.95) 0%, rgba(250,250,250,0.95) 100%), url('resources/hero-bg.jpg');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-        }
-        
-        .glass-effect {
-            backdrop-filter: blur(10px);
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-        
-        .floating-element {
-            animation: float 6s ease-in-out infinite;
-        }
-        
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-        }
-        
-        .gradient-text {
-            background: linear-gradient(135deg, #7A8471, #8B9DC3, #C4A484);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .modal-backdrop {
-            backdrop-filter: blur(8px);
-            background: rgba(0, 0, 0, 0.5);
-        }
-        
-        .scroll-reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
-        }
-        
-        .scroll-reveal.revealed {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        
-        #p5-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            z-index: -1;
-        }
-
-        .opportunity-badge {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(122, 132, 113, 0.2);
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        .skill-tag {
-            background: rgba(122, 132, 113, 0.1);
-            border: 1px solid rgba(122, 132, 113, 0.2);
-            transition: all 0.3s ease;
-        }
-        
-        .skill-tag:hover {
-            background: rgba(122, 132, 113, 0.2);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
-        
-        .category-card {
-            backdrop-filter: blur(10px);
-            background: rgba(255, 255, 255, 0.9);
-            transition: all 0.3s ease;
-        }
-        
-        .category-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-        }
-        
-        /* Magazine-style Projects Styles */
-        .projects-container {
-            scroll-behavior: smooth;
-            scroll-snap-type: x mandatory;
-        }
-        
-        .project-slide {
-            scroll-snap-align: start;
-            min-width: 100%;
-            transition: all 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
-        }
-        
-        .project-image {
-            background-size: cover;
-            background-position: center;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .project-image::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(45deg, rgba(122, 132, 113, 0.1), rgba(139, 157, 195, 0.1));
-            z-index: 1;
-        }
-        
-        .tech-tag {
-            background: rgba(122, 132, 113, 0.1);
-            border: 1px solid rgba(122, 132, 113, 0.3);
-            backdrop-filter: blur(10px);
-            transition: all 0.3s ease;
-        }
-        
-        .tech-tag:hover {
-            background: rgba(122, 132, 113, 0.2);
-            transform: translateY(-2px);
-        }
-        
-        .outcome-item {
-            opacity: 0;
-            transform: translateX(-20px);
-            transition: all 0.5s ease;
-        }
-        
-        .outcome-item.visible {
-            opacity: 1;
-            transform: translateX(0);
-        }
-        
-        .navigation-dots {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            margin-top: 24px;
-        }
-        
-        .nav-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: rgba(122, 132, 113, 0.3);
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        
-        .nav-dot.active {
-            background: #7A8471;
-            transform: scale(1.2);
-        }
-        
-        .nav-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            border: none;
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            z-index: 10;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-        }
-        
-        .nav-arrow:hover {
-            background: rgba(255, 255, 255, 1);
-            transform: translateY(-50%) scale(1.1);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
-        }
-        
-        .nav-arrow.prev {
-            left: 24px;
-        }
-        
-        .nav-arrow.next {
-            right: 24px;
-        }
-        
-        .project-counter {
-            position: absolute;
-            top: 24px;
-            right: 24px;
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            padding: 8px 16px;
-            border-radius: 24px;
-            font-weight: 600;
-            color: #2C2C2C;
-            z-index: 5;
-        }
-        
-        .progress-bar {
-            position: absolute;
-            bottom: -8px;
-            left: 0;
-            height: 4px;
-            background: linear-gradient(90deg, #7A8471, #8B9DC3);
-            transition: width 0.3s ease;
-            z-index: 5;
-        }
-        
-        /* Responsive layout adjustments */
-        @media (max-width: 1024px) {
-            .hero-layout {
-                flex-direction: column;
-                text-align: center;
-            }
-            
-            .hero-layout > div:last-child {
-                order: -1;
-                margin-bottom: 2rem;
-            }
-        }
-        
-        /* Mobile responsiveness */
-        @media (max-width: 768px) {
-            .project-slide {
-            flex-direction: column;
-            min-height: auto;
-            }
-
-            .project-slide div {
-            width: 100% !important;
-            }
-
-            .project-image {
-            min-height: 40vh;
-            width: 100% !important;
-            }
-
-            .project-slide > div:nth-child(2) {
-            padding: 2rem 1rem;
-            }
-
-            .nav-arrow {
-            display: none;
-            }
-
-            .project-counter {
-            top: 16px;
-            right: 16px;
-            font-size: 12px;
-            padding: 6px 12px;
-            }
-
-            .project-slide h3 {
-            font-size: 2rem !important;
-            }
-
-            .project-slide p {
-            font-size: 1rem !important;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anastasiia Mokhonko · Data Science & AI, Amsterdam</title>
+<meta name="description" content="Data scientist and AI engineer in Amsterdam: analytics at KRAFTON, an LLM tool at Vanderlande, computer vision and NLP for clients. On site in the Netherlands, remote worldwide.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Anastasiia Mokhonko · Data Science & AI, Amsterdam">
+<meta property="og:description" content="Data scientist and AI engineer in Amsterdam: analytics at KRAFTON, an LLM tool at Vanderlande, computer vision and NLP for clients. On site in the Netherlands, remote worldwide.">
+<meta property="og:image" content="https://anastasiiamokhonko234301.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0c1320">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,400&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js');if(sessionStorage.getItem('am-intro'))document.documentElement.classList.add('no-intro')</script>
 </head>
-<body class="font-body bg-gray-50 text-charcoal">
-    <!-- Navigation -->
-    <nav class="fixed top-0 w-full z-50 glass-effect">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <div class="flex-shrink-0">
-                    <a href="index.html" class="text-xl font-bold gradient-text">Anastasiia Mokhonko</a>
-                </div>
-                <div class="hidden md:block">
-                    <div class="ml-10 flex items-baseline space-x-8">
-                        <a href="index.html#home" class="nav-link text-charcoal hover:text-sage transition-colors duration-300">Home</a>
-                        <a href="index.html#projects" class="nav-link text-charcoal hover:text-sage transition-colors duration-300">Projects</a>
-                        <a href="index.html#skills" class="nav-link text-charcoal hover:text-sage transition-colors duration-300">Skills</a>
-                        <a href="certificates.html" class="nav-link text-charcoal hover:text-sage transition-colors duration-300">Certificates</a>
-                        <a href="about.html" class="nav-link text-charcoal hover:text-sage transition-colors duration-300">About me</a>
-                        <a href="index.html#contact" class="nav-link text-charcoal hover:text-sage transition-colors duration-300">Contact</a>
-                    </div>
-                </div>
-                <div class="md:hidden">
-                    <button id="mobile-menu-btn" class="text-charcoal hover:text-sage">
-                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="index.html" aria-label="Anastasiia Mokhonko, home"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M16 30V14"/><path d="M16 14 8 5M16 14l-4-10M16 14V3M16 14l4-10M16 14l8-9M16 14 5 9M16 14l11-5"/><circle cx="16" cy="30" r="1.6" fill="#f2b84b" stroke="none"/></svg><span>Anastasiia</span></a>
+    <nav class="nav__links" id="menu" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="work.html">Work</a><a href="toolkit.html">Toolkit</a><a href="about.html">About</a><a href="certificates.html">Certificates</a></nav>
+    <a class="btn nav__cta" href="index.html#contact">Get in touch</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+<div class="intro" aria-hidden="true">
+  <div class="intro__word"><span>A</span><span>n</span><span>a</span><span>s</span><span>t</span><span>a</span><span>s</span><span>i</span><span>i</span><span>a</span><span>.</span></div>
+</div>
+
+<nav class="rail" aria-label="Sections on this page">
+  <a href="#top"><span>Seed</span><i></i></a><a href="#now"><span>Now</span><i></i></a><a href="#work"><span>Work</span><i></i></a>
+  <a href="#path"><span>Path</span><i></i></a><a href="#contact"><span>Contact</span><i></i></a>
+</nav>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-h">
+    <div class="hero__stage" data-dandelion data-words="Python|Computer vision|NLP|LLMs|Databricks|SQL|Spark|Explainable AI|Power BI|TypeScript|MCP|PyTorch|Dashboards|Data pipelines|GDPR-aware">
+      <img class="hero__fallback" src="resources/nature/photo-f9819749-960.jpg" alt="" aria-hidden="true">
+      <canvas class="hero__canvas" aria-label="A dandelion seed head. Drag across it to blow the seeds away." role="img"></canvas>
+      <div class="hero__copy">
+        <div class="wrap">
+          <p class="kicker">Data Science &amp; AI · Amsterdam</p>
+          <h1 id="hero-h">Anastasiia Mokhonko</h1>
+          <p class="lead">I build analytics people can trust and AI that someone can still check.</p>
+          <div class="hero__meta">
+            <span class="chip chip--pollen"><i></i>Interning at KRAFTON</span>
+            <span class="chip"><i></i>On site in the Netherlands</span>
+            <span class="chip"><i></i>Remote worldwide</span>
+          </div>
+          <div class="hero__actions"><a class="btn" href="work.html">See my work</a><a class="btn btn--ghost" href="#contact">Get in touch</a></div>
         </div>
-        <div id="mobile-menu" class="md:hidden hidden glass-effect">
-            <div class="px-2 pt-2 pb-3 space-y-1">
-                <a href="index.html#home" class="block px-3 py-2 text-charcoal hover:text-sage">Home</a>
-                <a href="index.html#projects" class="block px-3 py-2 text-charcoal hover:text-sage">Projects</a>
-                <a href="index.html#skills" class="block px-3 py-2 text-charcoal hover:text-sage">Skills</a>
-                <a href="certificates.html" class="block px-3 py-2 text-charcoal hover:text-sage">Certificates</a>
-                <a href="about.html" class="block px-3 py-2 text-charcoal hover:text-sage">About me</a>
-                <a href="index.html#contact" class="block px-3 py-2 text-charcoal hover:text-sage">Contact</a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="home" class="hero-bg min-h-screen flex items-center justify-center relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="hero-layout flex items-center justify-between lg:flex-row flex-col gap-12 lg:gap-16">
-                <!-- Left Content -->
-                <div class="flex-1 lg:text-left text-center">
-                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
-                        <span class="text-charcoal">Hi, I'm </span>
-                        <span class="gradient-text italic">Anastasiia</span><br>
-                        <span class="gradient-text italic">Mokhonko</span>
-                    </h1>
-                    
-                    <p class="text-2xl md:text-3xl lg:text-4xl font-medium text-bluegray mb-8">
-                        Data Science & AI Student
-                    </p>
-
-                    <!-- Skills Tags -->
-                    <div class="flex flex-wrap gap-2 mb-8 lg:justify-start justify-center text-sm">
-                        <span class="text-gray-600">Machine Learning</span>
-                        <span class="text-gray-400">•</span>
-                        <span class="text-gray-600">Computer Vision</span>
-                        <span class="text-gray-400">•</span>
-                        <span class="text-gray-600">NLP</span>
-                        <span class="text-gray-400">•</span>
-                        <span class="text-gray-600">Data Engineering</span>
-                    </div>
-
-                    <!-- Description -->
-                    <div class="mb-8">
-                        <p class="text-lg md:text-xl text-gray-600 leading-relaxed max-w-2xl lg:mx-0 mx-auto">
-                            Creating data-driven solutions with curiosity, strategy, and<br>
-                            a little rebellion, because great insights come from asking<br>
-                            <span class="font-bold text-charcoal">"WHAT IF?"</span> and <span class="font-bold text-charcoal">"WHY NOT?"</span>
-                        </p>
-                    </div>
-
-                    <!-- CTA Button -->
-                    <div class="lg:text-left text-center">
-                        <a href="#projects" class="inline-flex items-center space-x-2 bg-sage text-white px-8 py-4 rounded-full hover:bg-opacity-90 transition-all duration-300 transform hover:scale-105 shadow-lg">
-                            <span class="font-medium">Check out My Work</span>
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Right Content - Profile Image -->
-                <div class="flex-shrink-0 relative">
-                    <div class="floating-element relative">
-                        <img src="resources/profile-photo.jpg" alt="Anastasiia Mokhonko" class="w-80 h-80 lg:w-96 lg:h-96 rounded-full object-cover border-8 border-white shadow-2xl">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Current Internship Section - Vanderlande -->
-    <section id="internship" class="py-16 bg-gradient-to-br from-sage to-bluegray">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-0">
-                    <!-- Left: Company Image -->
-                    <div class="lg:col-span-1 relative h-64 lg:h-auto">
-                        <img src="resources/project-covers/vanderlande.jpg" alt="Vanderlande Headquarters" class="absolute inset-0 w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/40 to-transparent"></div>
-                        <div class="absolute bottom-0 left-0 right-0 p-6 lg:p-8 text-center">
-                            <h3 class="text-2xl font-bold text-white mb-2">Vanderlande</h3>
-                            <p class="text-gray-300 text-sm mb-3">Global Market Leader in<br>Future-Ready Logistics</p>
-                            <div class="flex items-center justify-center space-x-2 text-green-400">
-                                <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
-                                <span class="text-sm font-medium">Completed Internship</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Right: Internship Details -->
-                    <div class="lg:col-span-2 p-8 lg:p-12">
-                        <div class="flex items-center mb-4">
-                            <span class="bg-sage text-white px-4 py-1 rounded-full text-sm font-medium mr-3">Completed Role</span>
-                            <span class="text-gray-500 text-sm">February 2026 - June 2026</span>
-                        </div>
-
-                        <h2 class="text-3xl lg:text-4xl font-bold text-charcoal mb-4">
-                            AI Product Engineer (Intern)
-                        </h2>
-
-                        <p class="text-lg text-gray-600 mb-2 leading-relaxed">
-                            Built an <strong class="text-sage">automated code generation tool</strong> that eliminates 7–10 hours of manual work per Data Hub implementation.
-                        </p>
-                        <p class="text-lg text-gray-600 mb-8 leading-relaxed">
-                            Integrated <strong>Meta Llama 3.3 70B</strong> via Databricks MLflow Deployments to generate four standardized files from Excel mapping documents. Deployed on Databricks Apps with Gradio 5 UI for enterprise-wide access. Validated across 12 Data Hubs with 81% accuracy; maintained 59-test Python unit suite across 11+ domains.
-                        </p>
-
-                        <!-- Key Metrics Grid -->
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
-                            <!-- Accuracy Card -->
-                            <div class="bg-gradient-to-br from-cream to-white rounded-lg p-6 border-l-4 border-sage shadow-sm hover:shadow-md transition-shadow">
-                                <div class="flex items-start space-x-4">
-                                    <div class="w-12 h-12 bg-sage/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                                        <svg class="w-6 h-6 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <div class="text-3xl font-bold text-sage">81%</div>
-                                        <p class="font-semibold text-charcoal">Accuracy</p>
-                                        <p class="text-sm text-gray-600">Exact-match on 12 validated Data Hubs</p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Enterprise Domains Card -->
-                            <div class="bg-gradient-to-br from-cream to-white rounded-lg p-6 border-l-4 border-bluegray shadow-sm hover:shadow-md transition-shadow">
-                                <div class="flex items-start space-x-4">
-                                    <div class="w-12 h-12 bg-bluegray/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                                        <svg class="w-6 h-6 text-bluegray" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"></path>
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <div class="text-3xl font-bold text-bluegray">11+</div>
-                                        <p class="font-semibold text-charcoal">Enterprise Domains</p>
-                                        <p class="text-sm text-gray-600">Finance, HR, Supply, Technology, LCSD</p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Files Generated Card -->
-                            <div class="bg-gradient-to-br from-cream to-white rounded-lg p-6 border-l-4 border-terracotta shadow-sm hover:shadow-md transition-shadow">
-                                <div class="flex items-start space-x-4">
-                                    <div class="w-12 h-12 bg-terracotta/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                                        <svg class="w-6 h-6 text-terracotta" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <div class="text-3xl font-bold text-terracotta">4</div>
-                                        <p class="font-semibold text-charcoal">Files Generated</p>
-                                        <p class="text-sm text-gray-600">Hybrid: 3 deterministic + 1 LLM</p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Test Suite Card -->
-                            <div class="bg-gradient-to-br from-cream to-white rounded-lg p-6 border-l-4 border-sage shadow-sm hover:shadow-md transition-shadow">
-                                <div class="flex items-start space-x-4">
-                                    <div class="w-12 h-12 bg-sage/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                                        <svg class="w-6 h-6 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <div class="text-3xl font-bold text-sage">59</div>
-                                        <p class="font-semibold text-charcoal">Test Suite</p>
-                                        <p class="text-sm text-gray-600">Production-grade validation</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Expandable Details -->
-                        <details class="group">
-                            <summary class="cursor-pointer inline-flex items-center space-x-2 bg-sage/10 text-sage font-semibold px-6 py-3 rounded-lg hover:bg-sage/20 transition-all mb-6 border border-sage/20">
-                                <span>📋 View Full Project Details</span>
-                                <svg class="w-5 h-5 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                                </svg>
-                            </summary>
-                            <div class="mt-6 pt-6 border-t border-gray-200 text-gray-700 space-y-4 text-sm leading-relaxed">
-                                <p><strong class="text-charcoal">Architecture:</strong> Tool parses Excel mapping documents and generates four standardized Data Hub files: <code class="bg-gray-100 px-2 py-1 rounded text-xs">mapping.py</code> (field mappings, schemas, PK/FK flags), <code class="bg-gray-100 px-2 py-1 rounded text-xs">pipeline.json</code> (Unity Catalog paths), <code class="bg-gray-100 px-2 py-1 rounded text-xs">dp00XXX.json</code> (metadata, projections), and <code class="bg-gray-100 px-2 py-1 rounded text-xs">1_source_to_hub.py</code> (PySpark notebook). Uses hybrid approach: three files template-generated (deterministic), one LLM-assisted with automatic quality review.</p>
-                                <p><strong class="text-charcoal">Technical Stack:</strong> Built production-grade Python parser with openpyxl, structural validation logic, and error detection. Integrated Meta Llama 3.3 70B via Databricks MLflow Deployments. Deployed interactive Gradio 5 web UI via Databricks Apps for enterprise-wide access.</p>
-                                <p><strong class="text-charcoal">Validation & Testing:</strong> Maintained 59-test Python unit suite ensuring cross-domain reliability. Validated against 12 ground-truth Data Hubs across 11+ enterprise domains (Finance, HR, Supply, Technology, LCSD). Achieved 81% exact-match accuracy on deterministic files; ~98% vs ~80% vs M365 Copilot on structured tasks.</p>
-                                <p><strong class="text-charcoal">Delivery & Impact:</strong> Operated within SAFe Agile Release Train, contributing to sprint planning and stakeholder demos. Delivered comprehensive Wiki documentation covering parser architecture, accuracy analysis, user/developer guides, and product roadmap — enabling team ownership and future maintenance.</p>
-                            </div>
-                        </details>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                            <div class="flex items-start space-x-3">
-                                <div class="w-10 h-10 bg-cream rounded-lg flex items-center justify-center flex-shrink-0">
-                                    <svg class="w-5 h-5 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <h4 class="font-semibold text-charcoal">Machine Learning</h4>
-                                    <p class="text-gray-500 text-sm">Predictive analytics & optimization</p>
-                                </div>
-                            </div>
-                            <div class="flex items-start space-x-3">
-                                <div class="w-10 h-10 bg-cream rounded-lg flex items-center justify-center flex-shrink-0">
-                                    <svg class="w-5 h-5 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <h4 class="font-semibold text-charcoal">Data Engineering</h4>
-                                    <p class="text-gray-500 text-sm">Pipeline development & ETL</p>
-                                </div>
-                            </div>
-                            <div class="flex items-start space-x-3">
-                                <div class="w-10 h-10 bg-cream rounded-lg flex items-center justify-center flex-shrink-0">
-                                    <svg class="w-5 h-5 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <h4 class="font-semibold text-charcoal">Analytics</h4>
-                                    <p class="text-gray-500 text-sm">Business intelligence & insights</p>
-                                </div>
-                            </div>
-                            <div class="flex items-start space-x-3">
-                                <div class="w-10 h-10 bg-cream rounded-lg flex items-center justify-center flex-shrink-0">
-                                    <svg class="w-5 h-5 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <h4 class="font-semibold text-charcoal">Logistics AI</h4>
-                                    <p class="text-gray-500 text-sm">Warehouse automation solutions</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-wrap gap-3">
-                            <a href="https://www.vanderlande.com" target="_blank" class="inline-flex items-center space-x-2 bg-sage text-white px-6 py-3 rounded-full hover:bg-opacity-90 transition-all duration-300 transform hover:scale-105 shadow-lg">
-                                <span>Learn About Vanderlande</span>
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section - Magazine Style -->
-    <section id="projects" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 scroll-reveal">
-                <h2 class="text-4xl md:text-5xl font-bold mb-6 gradient-text">Featured Projects</h2>
-                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-                    Real-world data science and AI solutions delivered for clients across diverse industries
-                </p>
-                <div class="mt-8 text-sm text-gray-500">
-                    Scroll horizontally or use arrows to explore | Swipe on mobile
-                </div>
-            </div>
-
-            <!-- Project Carousel Container -->
-            <div class="relative">
-                <!-- Project Counter -->
-                <div class="project-counter">
-                    <span id="current-project">1</span> / <span id="total-projects">8</span>
-                </div>
-                
-                <!-- Navigation Arrows -->
-                <button class="nav-arrow prev" id="prev-btn" aria-label="Previous project">
-                    <svg class="w-6 h-6 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-                    </svg>
-                </button>
-                
-                <button class="nav-arrow next" id="next-btn" aria-label="Next project">
-                    <svg class="w-6 h-6 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                    </svg>
-                </button>
-                
-                <!-- Progress Bar -->
-                <div class="progress-bar" id="progress-bar"></div>
-                
-                <!-- Projects Container -->
-                <div class="projects-container overflow-x-auto flex" id="projects-container">
-                    <!-- Project 1: Medical AI System -->
-                    <div class="project-slide flex min-h-[80vh]" data-project="1">
-                        <div class="w-1/2 project-image relative" style="background-image: url('resources/project-covers/medical-ai.jpg');">
-                            <div class="absolute inset-0 bg-gradient-to-r from-transparent to-black/20"></div>
-                            
-                            <!-- Completed project tag -->
-                            <div class="absolute top-8 left-8 z-10">
-                                <span class="bg-green-500 text-white px-4 py-2 rounded-full text-sm font-medium">
-                                    Project Completed
-                                </span>
-                            </div>
-                            
-                            <div class="absolute bottom-8 left-8 z-10">
-                                <span class="bg-sage text-white px-4 py-2 rounded-full text-sm font-medium">
-                                    Computer Vision
-                                </span>
-                                <div class="mt-2">
-                                    <span class="bg-terracotta text-white px-4 py-2 rounded-full text-sm font-medium">
-                                        Medical AI
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="w-1/2 p-12 flex flex-col justify-center bg-cream">
-                            <h3 class="text-4xl font-bold mb-6 text-charcoal">Medical AI System</h3>
-                            <p class="text-lg text-gray-600 mb-8 leading-relaxed">
-                                Successfully developed an advanced deep learning system for automated medical image analysis from CT scans.
-                                Implemented and evaluated multiple state-of-the-art architectures including 3D U-Net, ResU-Net, V-Net, and nnU-Net
-                                with comprehensive data preprocessing pipelines for medical imaging applications.
-                            </p>
-                            
-                            <div class="mb-8">
-                                <h4 class="font-bold text-charcoal mb-4">Technologies Used</h4>
-                                <div class="flex flex-wrap gap-2">
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">Python</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">PyTorch</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">3D U-Net</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">ResU-Net</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">V-Net</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">nnU-Net</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">SimpleITK</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">Medical Imaging</span>
-                                </div>
-                            </div>
-                            
-                            <div class="mb-8">
-                                <h4 class="font-bold text-charcoal mb-4">Key Achievements</h4>
-                                <ul class="space-y-3">
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">Successfully implemented 3D medical image segmentation</span>
-                                    </li>
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">Built automated CT scan preprocessing pipelines</span>
-                                    </li>
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">Created comprehensive validation frameworks</span>
-                                    </li>
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600"><strong class="text-green-600">Project successfully completed</strong></span>
-                                    </li>
-                                </ul>
-                            </div>
-                            
-                            <div class="flex space-x-4">
-                                <div class="bg-gray-100 text-gray-600 px-6 py-3 rounded-lg flex items-center space-x-2">
-                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                                    </svg>
-                                    <span>Confidential Project</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Project 2: Potato Leaf Disease Classification -->
-                    <div class="project-slide flex min-h-[80vh]" data-project="2">
-                        <div class="w-1/2 project-image relative" style="background-image: url('resources/project-covers/leaf-disease.jpg');">
-                            <div class="absolute inset-0 bg-gradient-to-r from-transparent to-black/20"></div>
-                            <div class="absolute bottom-8 left-8 z-10">
-                                <span class="bg-sage text-white px-4 py-2 rounded-full text-sm font-medium">
-                                    Computer Vision
-                                </span>
-                                <div class="mt-2">
-                                    <span class="bg-bluegray text-white px-4 py-2 rounded-full text-sm font-medium">
-                                        Agriculture AI
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="w-1/2 p-12 flex flex-col justify-center bg-cream">
-                            <h3 class="text-4xl font-bold mb-6 text-charcoal">Potato Leaf Disease Classification</h3>
-                            <p class="text-lg text-gray-600 mb-8 leading-relaxed">
-                                Advanced computer vision system for automated detection and classification of potato leaf diseases 
-                                using deep learning. Enables early intervention for crop protection and yield optimization.
-                            </p>
-                            
-                            <div class="mb-8">
-                                <h4 class="font-bold text-charcoal mb-4">Technologies Used</h4>
-                                <div class="flex flex-wrap gap-2">
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">Python</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">OpenCV</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">TensorFlow</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">Keras</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">CNN</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">Image Processing</span>
-                                </div>
-                            </div>
-                            
-                            <div class="mb-8">
-                                <h4 class="font-bold text-charcoal mb-4">Key Achievements</h4>
-                                <ul class="space-y-3">
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">Achieved 95.3% accuracy in disease classification</span>
-                                    </li>
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">Identified 12 different potato leaf diseases</span>
-                                    </li>
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">Reduced diagnostic time by 85%</span>
-                                    </li>
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">Enabled early intervention for crop protection</span>
-                                    </li>
-                                </ul>
-                            </div>
-                            
-                            <div class="flex space-x-4">
-                                <a href="https://github.com/AnastasiiaMokhonko234301/portfolio_projects/tree/main/CV_FarmersBuddy" target="_blank" class="bg-charcoal text-white px-6 py-3 rounded-lg hover:bg-opacity-90 transition-all duration-300 flex items-center space-x-2">
-                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                                    </svg>
-                                    <span>View Project</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Project 3: NAC Breda Football Analytics -->
-                    <div class="project-slide flex min-h-[80vh]" data-project="3">
-                        <div class="w-1/2 project-image relative" style="background-image: url('resources/project-covers/nac-football.jpg');">
-                            <div class="absolute inset-0 bg-gradient-to-r from-transparent to-black/20"></div>
-                            <div class="absolute bottom-8 left-8 z-10">
-                                <span class="bg-sage text-white px-4 py-2 rounded-full text-sm font-medium">
-                                    Machine Learning
-                                </span>
-                                <div class="mt-2">
-                                    <span class="bg-terracotta text-white px-4 py-2 rounded-full text-sm font-medium">
-                                        Sports Analytics
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="w-1/2 p-12 flex flex-col justify-center bg-cream">
-                            <h3 class="text-4xl font-bold mb-6 text-charcoal">Goal Prediction for NAC Breda</h3>
-                            <p class="text-lg text-gray-600 mb-8 leading-relaxed">
-                                Machine learning model for predicting football match outcomes and player performance analysis. 
-                                Delivered actionable insights for coaching staff and enhanced team strategy decisions.
-                            </p>
-                            
-                            <div class="mb-8">
-                                <h4 class="font-bold text-charcoal mb-4">Technologies Used</h4>
-                                <div class="flex flex-wrap gap-2">
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">Python</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">Scikit-learn</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">XGBoost</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">Pandas</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">Matplotlib</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">Statistical Analysis</span>
-                                </div>
-                            </div>
-                            
-                            <div class="mb-8">
-                                <h4 class="font-bold text-charcoal mb-4">Key Achievements</h4>
-                                <ul class="space-y-3">
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">95%+ accuracy in goal-scoring predictions</span>
-                                    </li>
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">Identified key performance indicators</span>
-                                    </li>
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">Enhanced team strategy decisions</span>
-                                    </li>
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">Real client impact for professional football club</span>
-                                    </li>
-                                </ul>
-                            </div>
-                            
-                            <div class="flex space-x-4">
-                                <a href="https://github.com/AnastasiiaMokhonko234301/portfolio_projects/tree/main/ML_GoalPrediction_NAC" target="_blank" class="bg-charcoal text-white px-6 py-3 rounded-lg hover:bg-opacity-90 transition-all duration-300 flex items-center space-x-2">
-                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                                    </svg>
-                                    <span>View Project</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 4: Content Intelligence Agency NLP -->
-                    <div class="project-slide flex min-h-[80vh]" data-project="4">
-                        <div class="w-1/2 project-image relative" style="background-image: url('resources/project-covers/emotion-detection.jpg');">
-                            <div class="absolute inset-0 bg-gradient-to-r from-transparent to-black/20"></div>
-                            <div class="absolute bottom-8 left-8 z-10">
-                                <span class="bg-sage text-white px-4 py-2 rounded-full text-sm font-medium">
-                                    NLP
-                                </span>
-                                <div class="mt-2">
-                                    <span class="bg-bluegray text-white px-4 py-2 rounded-full text-sm font-medium">
-                                        Content Intelligence
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="w-1/2 p-12 flex flex-col justify-center bg-cream">
-                            <h3 class="text-4xl font-bold mb-6 text-charcoal">Content Intelligence Agency</h3>
-                            <p class="text-lg text-gray-600 mb-8 leading-relaxed">
-                                Advanced NLP pipeline for content analysis, sentiment analysis, and automated categorization. 
-                                Processes large volumes of text data to extract meaningful insights and patterns.
-                            </p>
-                            
-                            <div class="mb-8">
-                                <h4 class="font-bold text-charcoal mb-4">Technologies Used</h4>
-                                <div class="flex flex-wrap gap-2">
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">Python</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">NLTK</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">SpaCy</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">Transformers</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">BERT</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">Sentiment Analysis</span>
-                                </div>
-                            </div>
-                            
-                            <div class="mb-8">
-                                <h4 class="font-bold text-charcoal mb-4">Key Achievements</h4>
-                                <ul class="space-y-3">
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">92% accuracy in automated content categorization</span>
-                                    </li>
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">Reduced manual review time by 80%</span>
-                                    </li>
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">Enhanced content quality metrics</span>
-                                    </li>
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">Scalable text processing pipeline</span>
-                                    </li>
-                                </ul>
-                            </div>
-                            
-                            <div class="flex space-x-4">
-                                <a href="https://github.com/AnastasiiaMokhonko234301/portfolio_projects/tree/main/NLP_ContentIntelligenceAgency" target="_blank" class="bg-charcoal text-white px-6 py-3 rounded-lg hover:bg-opacity-90 transition-all duration-300 flex items-center space-x-2">
-                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                                    </svg>
-                                    <span>View Project</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 5: Root Segmentation & Robotic Control -->
-                    <div class="project-slide flex min-h-[80vh]" data-project="5">
-                        <div class="w-1/2 project-image relative" style="background-image: url('resources/project-covers/root-segmentation.jpg');">
-                            <div class="absolute inset-0 bg-gradient-to-r from-transparent to-black/20"></div>
-                            <div class="absolute bottom-8 left-8 z-10">
-                                <span class="bg-sage text-white px-4 py-2 rounded-full text-sm font-medium">
-                                    Computer Vision
-                                </span>
-                                <div class="mt-2">
-                                    <span class="bg-terracotta text-white px-4 py-2 rounded-full text-sm font-medium">
-                                        Robotics
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="w-1/2 p-12 flex flex-col justify-center bg-cream">
-                            <h3 class="text-4xl font-bold mb-6 text-charcoal">Plant Root Segmentation & Robotic Control</h3>
-                            <p class="text-lg text-gray-600 mb-8 leading-relaxed">
-                                Integrated system for automated plant root analysis and robotic control for precision agriculture applications. 
-                                Combines computer vision with robotics for large-scale phenotyping studies.
-                            </p>
-                            
-                            <div class="mb-8">
-                                <h4 class="font-bold text-charcoal mb-4">Technologies Used</h4>
-                                <div class="flex flex-wrap gap-2">
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">Python</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">OpenCV</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">ROS</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">PyTorch</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">Image Segmentation</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">Robotics</span>
-                                </div>
-                            </div>
-                            
-                            <div class="mb-8">
-                                <h4 class="font-bold text-charcoal mb-4">Key Achievements</h4>
-                                <ul class="space-y-3">
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">Achieved 94% accuracy in root segmentation</span>
-                                    </li>
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">Integrated with robotic control systems</span>
-                                    </li>
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">Reduced manual labor by 60%</span>
-                                    </li>
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">Improved crop yield prediction accuracy</span>
-                                    </li>
-                                </ul>
-                            </div>
-                            
-                            <div class="flex space-x-4">
-                                <a href="https://github.com/AnastasiiaMokhonko234301/portfolio_projects/tree/main/CV_RootSegmentation%26RoboticControl" target="_blank" class="bg-charcoal text-white px-6 py-3 rounded-lg hover:bg-opacity-90 transition-all duration-300 flex items-center space-x-2">
-                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                                    </svg>
-                                    <span>View Project</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 6: ANWB Traffic Prediction -->
-                    <div class="project-slide flex min-h-[80vh]" data-project="6">
-                        <div class="w-1/2 project-image relative" style="background-image: url('resources/project-covers/traffic-prediction.jpg');">
-                            <div class="absolute inset-0 bg-gradient-to-r from-transparent to-black/20"></div>
-                            <div class="absolute bottom-8 left-8 z-10">
-                                <span class="bg-sage text-white px-4 py-2 rounded-full text-sm font-medium">
-                                    Machine Learning
-                                </span>
-                                <div class="mt-2">
-                                    <span class="bg-bluegray text-white px-4 py-2 rounded-full text-sm font-medium">
-                                        Traffic Analytics
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="w-1/2 p-12 flex flex-col justify-center bg-cream">
-                            <h3 class="text-4xl font-bold mb-6 text-charcoal">ANWB Traffic Prediction</h3>
-                            <p class="text-lg text-gray-600 mb-8 leading-relaxed">
-                                Real-time traffic prediction system using machine learning models and big data technologies. 
-                                Processes streaming traffic data to provide accurate predictions and route recommendations.
-                            </p>
-                            
-                            <div class="mb-8">
-                                <h4 class="font-bold text-charcoal mb-4">Technologies Used</h4>
-                                <div class="flex flex-wrap gap-2">
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">Python</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">Apache Spark</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">Kafka</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">TensorFlow</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">PostgreSQL</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">Time Series</span>
-                                </div>
-                            </div>
-                            
-                            <div class="mb-8">
-                                <h4 class="font-bold text-charcoal mb-4">Key Achievements</h4>
-                                <ul class="space-y-3">
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">85% accuracy in traffic flow prediction</span>
-                                    </li>
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">Reduced travel time by 15% on average</span>
-                                    </li>
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">Improved route recommendation system</span>
-                                    </li>
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">Real-time data processing at scale</span>
-                                    </li>
-                                </ul>
-                            </div>
-                            
-                            <div class="flex space-x-4">
-                                <a href="https://github.com/AnastasiiaMokhonko234301/portfolio_projects/tree/main/ML_ANWB" target="_blank" class="bg-charcoal text-white px-6 py-3 rounded-lg hover:bg-opacity-90 transition-all duration-300 flex items-center space-x-2">
-                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                                    </svg>
-                                    <span>View Project</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 7: Human Trafficking Data Analysis -->
-                    <div class="project-slide flex min-h-[80vh]" data-project="7">
-                        <div class="w-1/2 project-image relative" style="background-image: url('resources/project-covers/human-trafficking.jpg');">
-                            <div class="absolute inset-0 bg-gradient-to-r from-transparent to-black/20"></div>
-                            <div class="absolute bottom-8 left-8 z-10">
-                                <span class="bg-sage text-white px-4 py-2 rounded-full text-sm font-medium">
-                                    Data Analysis
-                                </span>
-                                <div class="mt-2">
-                                    <span class="bg-terracotta text-white px-4 py-2 rounded-full text-sm font-medium">
-                                        Social Impact
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="w-1/2 p-12 flex flex-col justify-center bg-cream">
-                            <h3 class="text-4xl font-bold mb-6 text-charcoal">Human Trafficking Data Analysis</h3>
-                            <p class="text-lg text-gray-600 mb-8 leading-relaxed">
-                                Comprehensive data analysis project examining human trafficking patterns globally. 
-                                Supporting UN SDG 16 with data-driven policy recommendations and intervention strategies.
-                            </p>
-                            
-                            <div class="mb-8">
-                                <h4 class="font-bold text-charcoal mb-4">Technologies Used</h4>
-                                <div class="flex flex-wrap gap-2">
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">Python</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">R</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">Tableau</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">SQL</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">Power BI</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">Statistical Analysis</span>
-                                </div>
-                            </div>
-                            
-                            <div class="mb-8">
-                                <h4 class="font-bold text-charcoal mb-4">Key Achievements</h4>
-                                <ul class="space-y-3">
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">Identified trafficking hotspots and patterns</span>
-                                    </li>
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">Provided data-driven policy recommendations</span>
-                                    </li>
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">Contributed to UN SDG 16 initiatives</span>
-                                    </li>
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">Created comprehensive visualization dashboards</span>
-                                    </li>
-                                </ul>
-                            </div>
-                            
-                            <div class="flex space-x-4">
-                                <a href="https://github.com/AnastasiiaMokhonko234301/portfolio_projects/tree/main/Human_Trafficking_Data_Analysis_(SDG16)" target="_blank" class="bg-charcoal text-white px-6 py-3 rounded-lg hover:bg-opacity-90 transition-all duration-300 flex items-center space-x-2">
-                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.30.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.30.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                                    </svg>
-                                    <span>View Project</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 8: Policy Research for SMEs -->
-                    <div class="project-slide flex min-h-[80vh]" data-project="8">
-                        <div class="w-1/2 project-image relative" style="background-image: url('resources/project-covers/cybersecurity-smes.jpg');">
-                            <div class="absolute inset-0 bg-gradient-to-r from-transparent to-black/20"></div>
-                            <div class="absolute bottom-8 left-8 z-10">
-                                <span class="bg-sage text-white px-4 py-2 rounded-full text-sm font-medium">
-                                    Policy Research
-                                </span>
-                                <div class="mt-2">
-                                    <span class="bg-bluegray text-white px-4 py-2 rounded-full text-sm font-medium">
-                                        SME Analysis
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="w-1/2 p-12 flex flex-col justify-center bg-cream">
-                            <h3 class="text-4xl font-bold mb-6 text-charcoal">Policy Research for SMEs</h3>
-                            <p class="text-lg text-gray-600 mb-8 leading-relaxed">
-                                Comprehensive policy research and analysis for small and medium enterprises. 
-                                Statistical analysis, impact assessment, and evidence-based policy recommendation development.
-                            </p>
-                            
-                            <div class="mb-8">
-                                <h4 class="font-bold text-charcoal mb-4">Technologies Used</h4>
-                                <div class="flex flex-wrap gap-2">
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">R</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">Python</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">SPSS</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">Excel</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">Power BI</span>
-                                    <span class="tech-tag px-3 py-1 rounded-full text-sm">Statistical Modeling</span>
-                                </div>
-                            </div>
-                            
-                            <div class="mb-8">
-                                <h4 class="font-bold text-charcoal mb-4">Key Achievements</h4>
-                                <ul class="space-y-3">
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">Comprehensive SME policy analysis framework</span>
-                                    </li>
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">Evidence-based policy recommendations</span>
-                                    </li>
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">Robust impact assessment methodology</span>
-                                    </li>
-                                    <li class="outcome-item flex items-start space-x-3">
-                                        <svg class="w-5 h-5 text-sage mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        <span class="text-gray-600">Delivered actionable insights for policymakers</span>
-                                    </li>
-                                </ul>
-                            </div>
-                            
-                            <div class="flex space-x-4">
-                                <a href="https://github.com/AnastasiiaMokhonko234301/portfolio_projects/tree/main/Policy_Research_for_SMEs" target="_blank" class="bg-charcoal text-white px-6 py-3 rounded-lg hover:bg-opacity-90 transition-all duration-300 flex items-center space-x-2">
-                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.30.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                                    </svg>
-                                    <span>View Project</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Navigation Dots -->
-                <div class="navigation-dots">
-                    <div class="nav-dot active" data-slide="0"></div>
-                    <div class="nav-dot" data-slide="1"></div>
-                    <div class="nav-dot" data-slide="2"></div>
-                    <div class="nav-dot" data-slide="3"></div>
-                    <div class="nav-dot" data-slide="4"></div>
-                    <div class="nav-dot" data-slide="5"></div>
-                    <div class="nav-dot" data-slide="6"></div>
-                    <div class="nav-dot" data-slide="7"></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section - UPDATED -->
-    <section id="skills" class="py-20 bg-cream">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 scroll-reveal">
-                <h2 class="text-4xl md:text-5xl font-bold mb-6 gradient-text">Technical Skills</h2>
-                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-                    Comprehensive expertise across the data science and AI technology stack
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Production AI & LLM (NEW - FEATURED) -->
-                <div class="category-card rounded-2xl p-8 border-2 border-sage bg-gradient-to-br from-sage/5 to-transparent scroll-reveal">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-gradient-to-br from-sage to-bluegray rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-2xl font-bold text-sage">Production AI & LLM</h3>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">LLM Integration</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Prompt Engineering</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Databricks</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">MLflow</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Gradio</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Llama/Claude Integration</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">RAG Systems</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">LLM Evaluation</span>
-                    </div>
-                </div>
-
-                <!-- Programming Languages -->
-                <div class="category-card rounded-2xl p-8 border border-gray-200 scroll-reveal">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-gradient-to-br from-sage to-bluegray rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-2xl font-bold text-charcoal">Programming Languages</h3>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Python</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">PySpark</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">SQL</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">R</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">JavaScript</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">HTML/CSS</span>
-                    </div>
-                </div>
-
-                <!-- Machine Learning & AI -->
-                <div class="category-card rounded-2xl p-8 border border-gray-200 scroll-reveal">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-gradient-to-br from-bluegray to-terracotta rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-2xl font-bold text-charcoal">Machine Learning & AI</h3>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Scikit-learn</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">TensorFlow</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Keras</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">PyTorch</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">XGBoost</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Random Forest</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Neural Networks</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Deep Learning</span>
-                    </div>
-                </div>
-
-                <!-- Computer Vision -->
-                <div class="category-card rounded-2xl p-8 border border-gray-200 scroll-reveal">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-gradient-to-br from-terracotta to-sage rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-2xl font-bold text-charcoal">Computer Vision</h3>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">OpenCV</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">CNN</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Image Processing</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Object Detection</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Image Segmentation</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Medical Imaging</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">3D Vision</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">SimpleITK</span>
-                    </div>
-                </div>
-
-                <!-- Natural Language Processing -->
-                <div class="category-card rounded-2xl p-8 border border-gray-200 scroll-reveal">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-gradient-to-br from-sage to-bluegray rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-2xl font-bold text-charcoal">Natural Language Processing</h3>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">NLTK</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">SpaCy</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Transformers</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">BERT</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Text Classification</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Sentiment Analysis</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Named Entity Recognition</span>
-                    </div>
-                </div>
-
-                <!-- Data Analysis & Visualization -->
-                <div class="category-card rounded-2xl p-8 border border-gray-200 scroll-reveal">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-gradient-to-br from-bluegray to-terracotta rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-2xl font-bold text-charcoal">Data Analysis & Visualization</h3>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Pandas</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">NumPy</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Matplotlib</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Seaborn</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Plotly</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Tableau</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Power BI</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Statistical Analysis</span>
-                    </div>
-                </div>
-
-                <!-- Data Engineering & MLOps -->
-                <div class="category-card rounded-2xl p-8 border border-gray-200 scroll-reveal">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-gradient-to-br from-terracotta to-sage rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-2xl font-bold text-charcoal">Data Engineering & MLOps</h3>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Databricks</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">MLflow</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Docker</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Apache Spark</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Kafka</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">FastAPI</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">PostgreSQL</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">MongoDB</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Azure ML</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">CI/CD</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">ETL Pipelines</span>
-                    </div>
-                </div>
-
-                <!-- Development Tools & Frameworks -->
-                <div class="category-card rounded-2xl p-8 border border-gray-200 scroll-reveal">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-gradient-to-br from-sage to-bluegray rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-2xl font-bold text-charcoal">Development Tools</h3>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Git</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">GitHub</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Jupyter</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">VS Code</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">PyCharm</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Azure DevOps</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">openpyxl</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Unit Testing</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Pytest</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Documentation</span>
-                    </div>
-                </div>
-
-                <!-- Specialized Domains -->
-                <div class="category-card rounded-2xl p-8 border border-gray-200 scroll-reveal">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-gradient-to-br from-bluegray to-terracotta rounded-lg flex items-center justify-center mr-4">
-                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-2xl font-bold text-charcoal">Specialized Domains</h3>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Medical AI</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Sports Analytics</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Agriculture AI</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Traffic Prediction</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Policy Research</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Content Intelligence</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">Social Impact Analysis</span>
-                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-charcoal">EU AI Act Compliance</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Skills Summary Statistics -->
-            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 scroll-reveal">
-                <div class="text-center p-6 bg-white rounded-2xl shadow-lg border border-gray-200">
-                    <div class="text-3xl font-bold gradient-text mb-2">40+</div>
-                    <div class="text-gray-600">Technical Skills</div>
-                </div>
-                <div class="text-center p-6 bg-white rounded-2xl shadow-lg border border-gray-200">
-                    <div class="text-3xl font-bold gradient-text mb-2">9</div>
-                    <div class="text-gray-600">Skill Categories</div>
-                </div>
-                <div class="text-center p-6 bg-white rounded-2xl shadow-lg border border-gray-200">
-                    <div class="text-3xl font-bold gradient-text mb-2">8</div>
-                    <div class="text-gray-600">Client Projects</div>
-                </div>
-                <div class="text-center p-6 bg-white rounded-2xl shadow-lg border border-gray-200">
-                    <div class="text-3xl font-bold gradient-text mb-2">100%</div>
-                    <div class="text-gray-600">Commitment</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Certifications Preview Section -->
-    <section id="certifications-preview" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 scroll-reveal">
-                <h2 class="text-4xl md:text-5xl font-bold mb-6 gradient-text">Professional Certifications</h2>
-                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-                    Continuous learning and professional development across data science and AI domains
-                </p>
-            </div>
-
-            <!-- Achievement Statistics -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16 scroll-reveal">
-                <div class="text-center p-6 bg-cream rounded-2xl shadow-lg">
-                    <div class="text-4xl font-bold gradient-text mb-2">20+</div>
-                    <div class="text-gray-600">Certificates</div>
-                </div>
-                <div class="text-center p-6 bg-cream rounded-2xl shadow-lg">
-                    <div class="text-4xl font-bold gradient-text mb-2">8</div>
-                    <div class="text-gray-600">Skill Domains</div>
-                </div>
-                <div class="text-center p-6 bg-cream rounded-2xl shadow-lg">
-                    <div class="text-4xl font-bold gradient-text mb-2">156+</div>
-                    <div class="text-gray-600">Learning Hours</div>
-                </div>
-                <div class="text-center p-6 bg-cream rounded-2xl shadow-lg">
-                    <div class="text-4xl font-bold gradient-text mb-2">100%</div>
-                    <div class="text-gray-600">Commitment</div>
-                </div>
-            </div>
-
-            <!-- Featured Certifications -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-                <div class="bg-cream rounded-2xl p-8 shadow-lg scroll-reveal hover:shadow-xl transition-shadow duration-300">
-                    <div class="w-16 h-16 bg-gradient-to-br from-sage to-bluegray rounded-full flex items-center justify-center mb-6 mx-auto">
-                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-bold text-center text-charcoal mb-3">Business Intelligence</h3>
-                    <p class="text-gray-600 text-center mb-4">Complete Power BI certification track with 8 courses covering data modeling, visualization, and report design</p>
-                    <div class="text-center">
-                        <span class="inline-block bg-sage text-white px-3 py-1 rounded-full text-sm font-medium">8 Certificates</span>
-                    </div>
-                </div>
-
-                <div class="bg-cream rounded-2xl p-8 shadow-lg scroll-reveal hover:shadow-xl transition-shadow duration-300">
-                    <div class="w-16 h-16 bg-gradient-to-br from-bluegray to-terracotta rounded-full flex items-center justify-center mb-6 mx-auto">
-                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-bold text-center text-charcoal mb-3">Data Science & ML</h3>
-                    <p class="text-gray-600 text-center mb-4">Advanced training in time series analysis, SQL, machine learning, and dimensionality reduction techniques</p>
-                    <div class="text-center">
-                        <span class="inline-block bg-bluegray text-white px-3 py-1 rounded-full text-sm font-medium">6 Certificates</span>
-                    </div>
-                </div>
-
-                <div class="bg-cream rounded-2xl p-8 shadow-lg scroll-reveal hover:shadow-xl transition-shadow duration-300">
-                    <div class="w-16 h-16 bg-gradient-to-br from-terracotta to-sage rounded-full flex items-center justify-center mb-6 mx-auto">
-                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-bold text-center text-charcoal mb-3">Technical Skills</h3>
-                    <p class="text-gray-600 text-center mb-4">Comprehensive training in data engineering, visualization, unit testing, and professional development</p>
-                    <div class="text-center">
-                        <span class="inline-block bg-terracotta text-white px-3 py-1 rounded-full text-sm font-medium">6 Certificates</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CTA to Certificates Page -->
-            <div class="text-center scroll-reveal">
-                <a href="certificates.html" class="inline-flex items-center space-x-2 bg-sage text-white px-8 py-4 rounded-full hover:bg-opacity-90 transition-all duration-300 transform hover:scale-105 shadow-lg">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
-                    </svg>
-                    <span>View All Certificates</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-20 bg-charcoal text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 scroll-reveal">
-                <h2 class="text-4xl md:text-5xl font-bold mb-6">Let's Connect</h2>
-                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
-                    Ready to collaborate on your next data science project? Get in touch and let's discuss how we can work together.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                <!-- Contact Form -->
-                <div class="scroll-reveal">
-                    <form id="contact-form" class="space-y-6">
-                        <div>
-                            <label for="name" class="block text-sm font-medium mb-2">Name</label>
-                            <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-lg bg-white text-charcoal border-0 focus:ring-2 focus:ring-sage outline-none">
-                        </div>
-                        <div>
-                            <label for="email" class="block text-sm font-medium mb-2">Email</label>
-                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-lg bg-white text-charcoal border-0 focus:ring-2 focus:ring-sage outline-none">
-                        </div>
-                        <div>
-                            <label for="subject" class="block text-sm font-medium mb-2">Subject</label>
-                            <input type="text" id="subject" name="subject" required class="w-full px-4 py-3 rounded-lg bg-white text-charcoal border-0 focus:ring-2 focus:ring-sage outline-none">
-                        </div>
-                        <div>
-                            <label for="message" class="block text-sm font-medium mb-2">Message</label>
-                            <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 rounded-lg bg-white text-charcoal border-0 focus:ring-2 focus:ring-sage outline-none resize-none"></textarea>
-                        </div>
-                        <button type="submit" class="w-full bg-sage text-white px-8 py-3 rounded-lg hover:bg-opacity-90 transition-all duration-300 transform hover:scale-105 font-medium">
-                            Send Message
-                        </button>
-                    </form>
-                </div>
-
-                <!-- Contact Information -->
-                <div class="scroll-reveal">
-                    <div class="space-y-8">
-                        <div>
-                            <h3 class="text-2xl font-bold mb-4">Professional Links</h3>
-                            <div class="space-y-4">
-                                <a href="https://www.linkedin.com/in/anastasiia-mokhonko" target="_blank" class="flex items-center space-x-4 text-gray-300 hover:text-sage transition-colors duration-300">
-                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                                    </svg>
-                                    <span>LinkedIn Profile</span>
-                                </a>
-                                <a href="https://github.com/AnastasiiaMokhonko234301" target="_blank" class="flex items-center space-x-4 text-gray-300 hover:text-sage transition-colors duration-300">
-                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                                    </svg>
-                                    <span>GitHub Profile</span>
-                                </a>
-                            </div>
-                        </div>
-                        
-                        <div>
-                            <h3 class="text-2xl font-bold mb-4">Download Resume</h3>
-                            <a href="https://raw.githubusercontent.com/AnastasiiaMokhonko234301/portfolio_projects/main/Resume_Anastasiia_Mokhonko.pdf" target="_blank" class="inline-flex items-center space-x-2 bg-sage text-white px-6 py-3 rounded-lg hover:bg-opacity-90 transition-all duration-300 transform hover:scale-105">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                                </svg>
-                                <span>Download PDF Resume</span>
-                            </a>
-                        </div>
-                        
-                        <div>
-                            <h3 class="text-2xl font-bold mb-4">Availability</h3>
-                            <p class="text-gray-300">
-                                Completed my Data Science & AI internship at <strong class="text-sage">Vanderlande</strong> (February - June 2026). 
-                                Open to networking and new opportunities in data science, machine learning, and AI.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Project Modal -->
-    <div id="project-modal" class="fixed inset-0 z-50 hidden">
-        <div class="modal-backdrop absolute inset-0" onclick="closeModal()"></div>
-        <div class="flex items-center justify-center min-h-screen p-4">
-            <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto relative z-10">
-                <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 z-20">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                </button>
-                <div id="modal-content" class="p-8">
-                    <!-- Modal content will be dynamically populated -->
-                </div>
-            </div>
-        </div>
+      </div>
+      <div class="hero__hint">
+        <span>Drag across the dandelion · <b data-seed-count>230</b> seeds left</span>
+        <span class="hero__actions"><button class="btn btn--ghost" type="button" data-blow>Blow</button><button class="btn btn--ghost" type="button" data-regrow>Regrow</button><button class="btn btn--ghost" type="button" data-pause aria-pressed="false">Pause</button></span>
+      </div>
     </div>
+  </section>
 
-    <!-- Footer -->
-    <footer class="bg-charcoal text-white py-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <p class="text-gray-400">
-                © 2025 Anastasiia Mokhonko. All rights reserved. Built with passion for data science and AI. 
-                <a href="memes.html" class="hover:text-sage transition-colors" title="Need a laugh?">🎭</a>
-            </p>
+  <section class="sec" id="now" aria-labelledby="now-h">
+    <div class="wrap">
+      <div class="sec__head rv"><h2 id="now-h">Now and next</h2></div>
+      <div class="now">
+        <article class="card card--pollen rv" aria-labelledby="c1">
+          <svg class="card__art" viewBox="0 0 400 340" preserveAspectRatio="none" aria-hidden="true"><path d="M0 300 C60 280 90 230 140 240 S220 160 270 170 330 90 400 70" fill="none" stroke="#0c1320" stroke-opacity=".18" stroke-width="2"/><path d="M0 320 C80 310 120 280 170 286 S260 220 310 226 360 170 400 160" fill="none" stroke="#0c1320" stroke-opacity=".1" stroke-width="2"/></svg>
+          <span class="chip card__tag"><i></i>Now</span>
+          <h3 id="c1">Publishing Analytics &amp; AI Workflow Intern, KRAFTON</h3>
+          <p>One dashboard in place of reports spread over tools and exports. TypeScript, Next.js and Prisma over SQL; REST APIs and MCP servers feed it.</p>
+          <div class="work__icons"><img src="assets/icons/typescript.svg" alt="TypeScript"><img src="assets/icons/nextjs.svg" alt="Next.js"><img src="assets/icons/prisma.svg" alt="Prisma"></div>
+        </article>
+        <article class="card rv" style="--d:.1s" aria-labelledby="c2">
+          <svg class="card__art" viewBox="0 0 300 340" aria-hidden="true"><g fill="none" stroke="#8fb3d9" stroke-opacity=".35"><circle cx="240" cy="70" r="30"/><circle cx="240" cy="70" r="60"/><circle cx="240" cy="70" r="95"/></g><circle cx="240" cy="70" r="6" fill="#8fb3d9"/></svg>
+          <span class="chip card__tag"><i style="background:#8fb3d9"></i>Next</span>
+          <h3 id="c2">Data &amp; Insights at Scaler Global</h3>
+          <p>The next role: turning data into insight for the business.</p>
+        </article>
+        <article class="card rv" style="--d:.2s" aria-labelledby="c3">
+          <svg class="card__art" viewBox="0 0 300 340" aria-hidden="true"><g stroke="#f3ecdf" stroke-opacity=".18"><line x1="20" y1="0" x2="-40" y2="340"/><line x1="46" y1="0" x2="-14" y2="340"/><line x1="72" y1="0" x2="12" y2="340"/><line x1="98" y1="0" x2="38" y2="340"/><line x1="124" y1="0" x2="64" y2="340"/><line x1="150" y1="0" x2="90" y2="340"/><line x1="176" y1="0" x2="116" y2="340"/><line x1="202" y1="0" x2="142" y2="340"/><line x1="228" y1="0" x2="168" y2="340"/><line x1="254" y1="0" x2="194" y2="340"/><line x1="280" y1="0" x2="220" y2="340"/><line x1="306" y1="0" x2="246" y2="340"/><line x1="332" y1="0" x2="272" y2="340"/><line x1="358" y1="0" x2="298" y2="340"/></g></svg>
+          <span class="chip card__tag"><i style="background:#e3876f"></i>Coming up</span>
+          <h3 id="c3">An academic research paper</h3>
+          <p>Written in the final year at BUas, before graduating in 2027.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="sec__head sec__head--split rv"><div><h2 id="work-h">Selected work</h2></div><a class="btn btn--ghost" href="work.html">All 10 projects</a></div>
+      <div class="works">
+      <article class="work rv" data-cat="industry" data-in style="--d:0.00s">
+        <div class="work__pic work__pic--svg rv"><svg viewBox="0 0 400 300" role="img" aria-label="Diagram: one Excel sheet becomes four Data Hub files; Llama 3.3 70B writes the notebook" font-family="Manrope, sans-serif"><rect x="20" y="118" width="112" height="64" rx="10" fill="#9db58a" stroke="#9db58a"/><text x="76.0" y="155.04" text-anchor="middle" font-size="14" font-weight="800" fill="#0c1320">Excel sheet</text><path class="flowline" d="M132 150 C 190 150, 190 50, 236 50" fill="none" stroke="rgb(243 236 223 / .4)" stroke-width="1.5"/><rect x="236" y="26" width="146" height="48" rx="10" fill="rgb(243 236 223 / .06)" stroke="rgb(243 236 223 / .22)"/><text x="309.0" y="54.68" text-anchor="middle" font-size="13" font-weight="700" fill="#f3ecdf">mapping.py</text><text x="309" y="88" text-anchor="middle" font-size="10" font-weight="700" letter-spacing=".08em" fill="rgb(243 236 223 / .55)">RULES</text><path class="flowline" d="M132 150 C 190 150, 190 116, 236 116" fill="none" stroke="rgb(243 236 223 / .4)" stroke-width="1.5"/><rect x="236" y="92" width="146" height="48" rx="10" fill="rgb(243 236 223 / .06)" stroke="rgb(243 236 223 / .22)"/><text x="309.0" y="120.68" text-anchor="middle" font-size="13" font-weight="700" fill="#f3ecdf">pipeline.json</text><text x="309" y="154" text-anchor="middle" font-size="10" font-weight="700" letter-spacing=".08em" fill="rgb(243 236 223 / .55)">RULES</text><path class="flowline" d="M132 150 C 190 150, 190 182, 236 182" fill="none" stroke="rgb(243 236 223 / .4)" stroke-width="1.5"/><rect x="236" y="158" width="146" height="48" rx="10" fill="rgb(243 236 223 / .06)" stroke="rgb(243 236 223 / .22)"/><text x="309.0" y="186.68" text-anchor="middle" font-size="13" font-weight="700" fill="#f3ecdf">dp00XXX.json</text><text x="309" y="220" text-anchor="middle" font-size="10" font-weight="700" letter-spacing=".08em" fill="rgb(243 236 223 / .55)">TEMPLATE</text><path class="flowline" d="M132 150 C 190 150, 190 248, 236 248" fill="none" stroke="#f2b84b" stroke-width="1.5"/><rect x="236" y="224" width="146" height="48" rx="10" fill="#f2b84b" stroke="#f2b84b"/><text x="309.0" y="252.68" text-anchor="middle" font-size="13" font-weight="700" fill="#0c1320">notebook.py</text></svg></div>
+        <div class="work__body"><div class="work__top"><div><p class="kicker">Vanderlande, 2026</p><h3>Data Hub generator on Llama</h3></div><div class="work__ring"><svg class="ring" viewBox="0 0 64 64" style="--v:0.81" role="img" aria-label="81% exact match"><circle class="ring__bg" cx="32" cy="32" r="26"/><circle class="ring__fg" cx="32" cy="32" r="26"/><text x="32" y="37" text-anchor="middle">81%</text></svg><span>exact match</span></div></div>
+          <dl class="case"><div><dt>Problem</dt><dd>Each Data Hub took 7 to 10 hours of hand-written files.</dd></div><div><dt>Approach</dt><dd>Rules write three files; Llama 3.3 70B writes the PySpark notebook, then a review checks it.</dd></div><div><dt>Result</dt><dd>81% exact match on 12 hubs, 7 to 10 hours saved per hub.</dd></div></dl>
+          <div class="work__meta"><div class="work__icons"><img src="assets/icons/databricks.svg" alt="Databricks" title="Databricks" width="26" height="26"><img src="assets/icons/meta.svg" alt="Llama" title="Llama" width="26" height="26"><img src="assets/icons/python.svg" alt="Python" title="Python" width="26" height="26"></div><a class="gh" href="internship.html">Read the case <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div></div>
+      </article>
+      <article class="work rv" data-cat="vision" data-in style="--d:0.08s">
+        <div class="work__pic work__pic--print rv-img"><img src="resources/projects/potato-gradcam.jpg" alt="Grad-CAM heatmaps over potato leaves, showing where the model looks" loading="lazy" decoding="async"></div>
+        <div class="work__body"><div class="work__top"><div><p class="kicker">Farming, BUas</p><h3>Potato leaf disease classifier</h3></div><div class="work__ring"><svg class="ring" viewBox="0 0 64 64" style="--v:0.953" role="img" aria-label="95.3% accuracy"><circle class="ring__bg" cx="32" cy="32" r="26"/><circle class="ring__fg" cx="32" cy="32" r="26"/><text x="32" y="37" text-anchor="middle">95.3%</text></svg><span>accuracy</span></div></div>
+          <dl class="case"><div><dt>Problem</dt><dd>Blight is often spotted by eye, and too late.</dd></div><div><dt>Approach</dt><dd>A CNN on leaf photos in three classes, with Grad-CAM to show where it looks.</dd></div><div><dt>Result</dt><dd>95.3% accuracy, against 84.3% for human experts.</dd></div></dl>
+          <div class="work__meta"><div class="work__icons"><img src="assets/icons/tensorflow.svg" alt="TensorFlow" title="TensorFlow" width="26" height="26"><img src="assets/icons/opencv.svg" alt="OpenCV" title="OpenCV" width="26" height="26"><img src="assets/icons/python.svg" alt="Python" title="Python" width="26" height="26"></div><a class="gh" href="https://github.com/AnastasiiaMokhonko234301/portfolio_projects/tree/main/CV_FarmersBuddy" target="_blank" rel="noopener"><img src="assets/icons/github.svg" alt="">Code on GitHub <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div></div>
+      </article>
+      <article class="work rv" data-cat="vision" data-in style="--d:0.16s">
+        <div class="work__pic work__pic--print rv-img"><img src="resources/projects/root-labels.jpg" alt="A seedling's roots, raw and labelled as primary and lateral roots" loading="lazy" decoding="async"></div>
+        <div class="work__body"><div class="work__top"><div><p class="kicker">NPEC, BUas</p><h3>Root segmentation for a robot arm</h3></div><div class="work__ring"><svg class="ring" viewBox="0 0 64 64" style="--v:0.85" role="img" aria-label="85% IoU, at least"><circle class="ring__bg" cx="32" cy="32" r="26"/><circle class="ring__fg" cx="32" cy="32" r="26"/><text x="32" y="37" text-anchor="middle">85%</text></svg><span>IoU, at least</span></div></div>
+          <dl class="case"><div><dt>Problem</dt><dd>Tracing roots by hand took 30 minutes per image.</dd></div><div><dt>Approach</dt><dd>U-Net masks, a root graph in NetworkX, root tips handed to a robot arm.</dd></div><div><dt>Result</dt><dd>34 seconds per image, over 85% IoU.</dd></div></dl>
+          <div class="work__meta"><div class="work__icons"><img src="assets/icons/tensorflow.svg" alt="TensorFlow" title="TensorFlow" width="26" height="26"><img src="assets/icons/opencv.svg" alt="OpenCV" title="OpenCV" width="26" height="26"><img src="assets/icons/python.svg" alt="Python" title="Python" width="26" height="26"></div><a class="gh" href="https://github.com/AnastasiiaMokhonko234301/portfolio_projects/tree/main/CV_RootSegmentation%26RoboticControl" target="_blank" rel="noopener"><img src="assets/icons/github.svg" alt="">Code on GitHub <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div></div>
+      </article>
+      <article class="work rv" data-cat="data" data-in style="--d:0.00s">
+        <div class="work__pic work__pic--print rv-img"><img src="resources/projects/nac-passing.jpg" alt="Scatter plot of passing performance for midfielders" loading="lazy" decoding="async"></div>
+        <div class="work__body"><div class="work__top"><div><p class="kicker">NAC Breda, BUas</p><h3>Goal prediction for scouting</h3></div><div class="work__ring"><svg class="ring" viewBox="0 0 64 64" style="--v:0.953" role="img" aria-label="95.3% accuracy"><circle class="ring__bg" cx="32" cy="32" r="26"/><circle class="ring__fg" cx="32" cy="32" r="26"/><text x="32" y="37" text-anchor="middle">95.3%</text></svg><span>accuracy</span></div></div>
+          <dl class="case"><div><dt>Problem</dt><dd>Scouts wanted a sharper read on who will score.</dd></div><div><dt>Approach</dt><dd>Gradient boosting on player statistics, with expected goals first.</dd></div><div><dt>Result</dt><dd>95.3% accuracy and an F1 of 0.94 on the test set.</dd></div></dl>
+          <div class="work__meta"><div class="work__icons"><img src="assets/icons/scikitlearn.svg" alt="scikit-learn" title="scikit-learn" width="26" height="26"><img src="assets/icons/pandas-icon.svg" alt="pandas" title="pandas" width="26" height="26"><img src="assets/icons/python.svg" alt="Python" title="Python" width="26" height="26"></div><a class="gh" href="https://github.com/AnastasiiaMokhonko234301/portfolio_projects/tree/main/ML_GoalPrediction_NAC" target="_blank" rel="noopener"><img src="assets/icons/github.svg" alt="">Code on GitHub <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div></div>
+      </article>
+      <article class="work rv" data-cat="language" data-in style="--d:0.08s">
+        <div class="work__pic work__pic--print rv-img"><img src="resources/projects/nlp-confusion.jpg" alt="Confusion matrix of CamemBERT over seven emotions" loading="lazy" decoding="async"></div>
+        <div class="work__body"><div class="work__top"><div><p class="kicker">Content Intelligence Agency, BUas</p><h3>Emotion in French TV</h3></div><div class="work__ring"><svg class="ring" viewBox="0 0 64 64" style="--v:0.63" role="img" aria-label="63% 7 emotions"><circle class="ring__bg" cx="32" cy="32" r="26"/><circle class="ring__fg" cx="32" cy="32" r="26"/><text x="32" y="37" text-anchor="middle">63%</text></svg><span>7 emotions</span></div></div>
+          <dl class="case"><div><dt>Problem</dt><dd>Tagging emotion in French shows by hand is slow and subjective.</dd></div><div><dt>Approach</dt><dd>Transcripts, translation, CamemBERT over seven emotions, LIME to explain each call.</dd></div><div><dt>Result</dt><dd>63% over seven emotions; 87.5% recall on happiness.</dd></div></dl>
+          <div class="work__meta"><div class="work__icons"><img src="assets/icons/hugging-face.svg" alt="Hugging Face" title="Hugging Face" width="26" height="26"><img src="assets/icons/pytorch.svg" alt="PyTorch" title="PyTorch" width="26" height="26"><img src="assets/icons/python.svg" alt="Python" title="Python" width="26" height="26"></div><a class="gh" href="https://github.com/AnastasiiaMokhonko234301/portfolio_projects/tree/main/NLP_ContentIntelligenceAgency" target="_blank" rel="noopener"><img src="assets/icons/github.svg" alt="">Code on GitHub <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div></div>
+      </article>
+      <article class="work rv" data-cat="data" data-in style="--d:0.16s">
+        <div class="work__pic work__pic--print rv-img"><img src="resources/projects/anwb-loss.jpg" alt="Validation loss curves for four learning rates" loading="lazy" decoding="async"></div>
+        <div class="work__body"><div class="work__top"><div><p class="kicker">ANWB, BUas</p><h3>Risky streets for drivers</h3></div><div class="work__ring"><svg class="ring" viewBox="0 0 64 64" style="--v:0.8" role="img" aria-label="80% high-risk caught"><circle class="ring__bg" cx="32" cy="32" r="26"/><circle class="ring__fg" cx="32" cy="32" r="26"/><text x="32" y="37" text-anchor="middle">80%</text></svg><span>high-risk caught</span></div></div>
+          <dl class="case"><div><dt>Problem</dt><dd>Navigation warns about risky streets only after incidents.</dd></div><div><dt>Approach</dt><dd>Risk per street from date, weather and incident history, checked against the EU AI Act.</dd></div><div><dt>Result</dt><dd>80% of high-risk streets caught, 55% overall.</dd></div></dl>
+          <div class="work__meta"><div class="work__icons"><img src="assets/icons/scikitlearn.svg" alt="scikit-learn" title="scikit-learn" width="26" height="26"><img src="assets/icons/python.svg" alt="Python" title="Python" width="26" height="26"></div><a class="gh" href="https://github.com/AnastasiiaMokhonko234301/portfolio_projects/tree/main/ML_ANWB" target="_blank" rel="noopener"><img src="assets/icons/github.svg" alt="">Code on GitHub <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div></div>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--dusk" style="padding: clamp(96px, 12vw, 180px) var(--pad)" id="path" aria-labelledby="path-h">
+    <div class="wrap">
+      <div class="sec__head sec__head--split rv"><div><h2 id="path-h">Timeline</h2></div><p class="muted">Click a bar to open it.</p></div>
+      <div class="path rv">
+        <div class="path__scroller" data-timeline="path-data" data-detail="#path-detail"></div>
+        <div class="path__detail" id="path-detail" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="contact" aria-labelledby="contact-h">
+    <div class="wrap contact">
+      <div class="rv">
+        
+        <h2 id="contact-h" style="margin-top:20px">Get in touch</h2>
+        <div class="reach">
+          <div class="reach__map">
+            <svg viewBox="0 0 600 340" role="img" aria-label="Where I work: based in Amsterdam, on site anywhere in the Netherlands, remote worldwide">
+              <g fill="#f3ecdf" opacity=".14"><circle cx="14" cy="14" r="1.6"/><circle cx="14" cy="36" r="1.6"/><circle cx="14" cy="80" r="1.6"/><circle cx="14" cy="102" r="1.6"/><circle cx="14" cy="124" r="1.6"/><circle cx="14" cy="146" r="1.6"/><circle cx="14" cy="168" r="1.6"/><circle cx="14" cy="190" r="1.6"/><circle cx="14" cy="212" r="1.6"/><circle cx="14" cy="234" r="1.6"/><circle cx="14" cy="256" r="1.6"/><circle cx="14" cy="278" r="1.6"/><circle cx="14" cy="322" r="1.6"/><circle cx="36" cy="14" r="1.6"/><circle cx="36" cy="102" r="1.6"/><circle cx="36" cy="146" r="1.6"/><circle cx="36" cy="190" r="1.6"/><circle cx="36" cy="212" r="1.6"/><circle cx="36" cy="234" r="1.6"/><circle cx="36" cy="256" r="1.6"/><circle cx="36" cy="300" r="1.6"/><circle cx="58" cy="36" r="1.6"/><circle cx="58" cy="58" r="1.6"/><circle cx="58" cy="80" r="1.6"/><circle cx="58" cy="102" r="1.6"/><circle cx="58" cy="124" r="1.6"/><circle cx="58" cy="168" r="1.6"/><circle cx="58" cy="190" r="1.6"/><circle cx="58" cy="234" r="1.6"/><circle cx="58" cy="256" r="1.6"/><circle cx="58" cy="322" r="1.6"/><circle cx="80" cy="36" r="1.6"/><circle cx="80" cy="102" r="1.6"/><circle cx="80" cy="146" r="1.6"/><circle cx="80" cy="168" r="1.6"/><circle cx="80" cy="212" r="1.6"/><circle cx="80" cy="234" r="1.6"/><circle cx="80" cy="256" r="1.6"/><circle cx="102" cy="36" r="1.6"/><circle cx="102" cy="124" r="1.6"/><circle cx="102" cy="190" r="1.6"/><circle cx="102" cy="234" r="1.6"/><circle cx="124" cy="14" r="1.6"/><circle cx="124" cy="36" r="1.6"/><circle cx="124" cy="80" r="1.6"/><circle cx="124" cy="102" r="1.6"/><circle cx="124" cy="124" r="1.6"/><circle cx="124" cy="146" r="1.6"/><circle cx="124" cy="168" r="1.6"/><circle cx="124" cy="212" r="1.6"/><circle cx="124" cy="234" r="1.6"/><circle cx="124" cy="256" r="1.6"/><circle cx="124" cy="300" r="1.6"/><circle cx="124" cy="322" r="1.6"/><circle cx="146" cy="14" r="1.6"/><circle cx="146" cy="102" r="1.6"/><circle cx="146" cy="124" r="1.6"/><circle cx="146" cy="146" r="1.6"/><circle cx="146" cy="212" r="1.6"/><circle cx="146" cy="234" r="1.6"/><circle cx="146" cy="256" r="1.6"/><circle cx="146" cy="278" r="1.6"/><circle cx="146" cy="300" r="1.6"/><circle cx="168" cy="14" r="1.6"/><circle cx="168" cy="36" r="1.6"/><circle cx="168" cy="58" r="1.6"/><circle cx="168" cy="80" r="1.6"/><circle cx="168" cy="168" r="1.6"/><circle cx="168" cy="234" r="1.6"/><circle cx="190" cy="14" r="1.6"/><circle cx="190" cy="36" r="1.6"/><circle cx="190" cy="58" r="1.6"/><circle cx="190" cy="102" r="1.6"/><circle cx="190" cy="124" r="1.6"/><circle cx="190" cy="146" r="1.6"/><circle cx="190" cy="168" r="1.6"/><circle cx="190" cy="190" r="1.6"/><circle cx="190" cy="212" r="1.6"/><circle cx="190" cy="234" r="1.6"/><circle cx="190" cy="256" r="1.6"/><circle cx="190" cy="278" r="1.6"/><circle cx="190" cy="300" r="1.6"/><circle cx="190" cy="322" r="1.6"/><circle cx="212" cy="58" r="1.6"/><circle cx="212" cy="80" r="1.6"/><circle cx="212" cy="102" r="1.6"/><circle cx="212" cy="124" r="1.6"/><circle cx="212" cy="146" r="1.6"/><circle cx="212" cy="212" r="1.6"/><circle cx="212" cy="234" r="1.6"/><circle cx="212" cy="256" r="1.6"/><circle cx="212" cy="278" r="1.6"/><circle cx="212" cy="300" r="1.6"/><circle cx="212" cy="322" r="1.6"/><circle cx="234" cy="36" r="1.6"/><circle cx="234" cy="58" r="1.6"/><circle cx="234" cy="102" r="1.6"/><circle cx="234" cy="124" r="1.6"/><circle cx="234" cy="146" r="1.6"/><circle cx="234" cy="168" r="1.6"/><circle cx="234" cy="190" r="1.6"/><circle cx="234" cy="278" r="1.6"/><circle cx="234" cy="300" r="1.6"/><circle cx="234" cy="322" r="1.6"/><circle cx="256" cy="36" r="1.6"/><circle cx="256" cy="80" r="1.6"/><circle cx="256" cy="102" r="1.6"/><circle cx="256" cy="256" r="1.6"/><circle cx="256" cy="278" r="1.6"/><circle cx="256" cy="300" r="1.6"/><circle cx="256" cy="322" r="1.6"/><circle cx="278" cy="14" r="1.6"/><circle cx="278" cy="36" r="1.6"/><circle cx="278" cy="58" r="1.6"/><circle cx="278" cy="124" r="1.6"/><circle cx="278" cy="212" r="1.6"/><circle cx="278" cy="234" r="1.6"/><circle cx="278" cy="256" r="1.6"/><circle cx="278" cy="278" r="1.6"/><circle cx="278" cy="300" r="1.6"/><circle cx="300" cy="58" r="1.6"/><circle cx="300" cy="124" r="1.6"/><circle cx="300" cy="234" r="1.6"/><circle cx="300" cy="256" r="1.6"/><circle cx="300" cy="300" r="1.6"/><circle cx="322" cy="36" r="1.6"/><circle cx="322" cy="58" r="1.6"/><circle cx="322" cy="124" r="1.6"/><circle cx="322" cy="146" r="1.6"/><circle cx="322" cy="168" r="1.6"/><circle cx="322" cy="234" r="1.6"/><circle cx="322" cy="322" r="1.6"/><circle cx="344" cy="14" r="1.6"/><circle cx="344" cy="36" r="1.6"/><circle cx="344" cy="58" r="1.6"/><circle cx="344" cy="124" r="1.6"/><circle cx="344" cy="168" r="1.6"/><circle cx="344" cy="234" r="1.6"/><circle cx="344" cy="256" r="1.6"/><circle cx="344" cy="278" r="1.6"/><circle cx="344" cy="300" r="1.6"/><circle cx="366" cy="14" r="1.6"/><circle cx="366" cy="36" r="1.6"/><circle cx="366" cy="58" r="1.6"/><circle cx="366" cy="102" r="1.6"/><circle cx="366" cy="124" r="1.6"/><circle cx="366" cy="190" r="1.6"/><circle cx="366" cy="234" r="1.6"/><circle cx="366" cy="256" r="1.6"/><circle cx="366" cy="278" r="1.6"/><circle cx="366" cy="300" r="1.6"/><circle cx="366" cy="322" r="1.6"/><circle cx="388" cy="14" r="1.6"/><circle cx="388" cy="36" r="1.6"/><circle cx="388" cy="80" r="1.6"/><circle cx="388" cy="102" r="1.6"/><circle cx="388" cy="168" r="1.6"/><circle cx="388" cy="190" r="1.6"/><circle cx="388" cy="256" r="1.6"/><circle cx="388" cy="300" r="1.6"/><circle cx="388" cy="322" r="1.6"/><circle cx="410" cy="36" r="1.6"/><circle cx="410" cy="124" r="1.6"/><circle cx="410" cy="168" r="1.6"/><circle cx="410" cy="190" r="1.6"/><circle cx="410" cy="234" r="1.6"/><circle cx="410" cy="256" r="1.6"/><circle cx="410" cy="278" r="1.6"/><circle cx="432" cy="58" r="1.6"/><circle cx="432" cy="146" r="1.6"/><circle cx="432" cy="168" r="1.6"/><circle cx="432" cy="190" r="1.6"/><circle cx="432" cy="212" r="1.6"/><circle cx="432" cy="234" r="1.6"/><circle cx="432" cy="256" r="1.6"/><circle cx="454" cy="14" r="1.6"/><circle cx="454" cy="80" r="1.6"/><circle cx="454" cy="146" r="1.6"/><circle cx="454" cy="190" r="1.6"/><circle cx="454" cy="212" r="1.6"/><circle cx="454" cy="278" r="1.6"/><circle cx="454" cy="300" r="1.6"/><circle cx="454" cy="322" r="1.6"/><circle cx="476" cy="14" r="1.6"/><circle cx="476" cy="36" r="1.6"/><circle cx="476" cy="58" r="1.6"/><circle cx="476" cy="102" r="1.6"/><circle cx="476" cy="146" r="1.6"/><circle cx="476" cy="168" r="1.6"/><circle cx="476" cy="190" r="1.6"/><circle cx="476" cy="234" r="1.6"/><circle cx="476" cy="256" r="1.6"/><circle cx="498" cy="14" r="1.6"/><circle cx="498" cy="36" r="1.6"/><circle cx="498" cy="58" r="1.6"/><circle cx="498" cy="102" r="1.6"/><circle cx="498" cy="124" r="1.6"/><circle cx="498" cy="146" r="1.6"/><circle cx="498" cy="212" r="1.6"/><circle cx="498" cy="234" r="1.6"/><circle cx="498" cy="322" r="1.6"/><circle cx="520" cy="14" r="1.6"/><circle cx="520" cy="58" r="1.6"/><circle cx="520" cy="80" r="1.6"/><circle cx="520" cy="168" r="1.6"/><circle cx="520" cy="212" r="1.6"/><circle cx="520" cy="256" r="1.6"/><circle cx="520" cy="278" r="1.6"/><circle cx="542" cy="14" r="1.6"/><circle cx="542" cy="36" r="1.6"/><circle cx="542" cy="58" r="1.6"/><circle cx="542" cy="80" r="1.6"/><circle cx="542" cy="102" r="1.6"/><circle cx="542" cy="124" r="1.6"/><circle cx="542" cy="146" r="1.6"/><circle cx="542" cy="168" r="1.6"/><circle cx="542" cy="190" r="1.6"/><circle cx="542" cy="212" r="1.6"/><circle cx="542" cy="256" r="1.6"/><circle cx="542" cy="278" r="1.6"/><circle cx="542" cy="300" r="1.6"/><circle cx="542" cy="322" r="1.6"/><circle cx="564" cy="14" r="1.6"/><circle cx="564" cy="36" r="1.6"/><circle cx="564" cy="58" r="1.6"/><circle cx="564" cy="124" r="1.6"/><circle cx="564" cy="146" r="1.6"/><circle cx="564" cy="190" r="1.6"/><circle cx="564" cy="234" r="1.6"/><circle cx="564" cy="256" r="1.6"/><circle cx="564" cy="300" r="1.6"/><circle cx="564" cy="322" r="1.6"/><circle cx="586" cy="58" r="1.6"/><circle cx="586" cy="146" r="1.6"/><circle cx="586" cy="168" r="1.6"/><circle cx="586" cy="190" r="1.6"/><circle cx="586" cy="212" r="1.6"/><circle cx="586" cy="234" r="1.6"/><circle cx="586" cy="278" r="1.6"/><circle cx="586" cy="300" r="1.6"/><circle cx="586" cy="322" r="1.6"/></g>
+              <circle cx="300" cy="170" r="150" fill="none" stroke="#8fb3d9" stroke-opacity=".5" stroke-dasharray="3 7"/>
+              <circle cx="300" cy="170" r="78" fill="rgb(157 181 138 / .12)" stroke="#9db58a" stroke-opacity=".7"/>
+              <circle cx="300" cy="170" r="8" fill="#f2b84b"/>
+              <text x="316" y="166" font-size="16" font-weight="800" fill="#f3ecdf" font-family="Manrope">Amsterdam</text>
+              <text x="300" y="268" font-size="15" font-weight="700" fill="#9db58a" text-anchor="middle" font-family="Manrope">on site in the Netherlands</text>
+              <text x="300" y="38" font-size="15" font-weight="700" fill="#8fb3d9" text-anchor="middle" font-family="Manrope">remote, worldwide</text>
+            </svg>
+          </div>
+          <div class="reach__legend">
+            <a class="chip" href="https://www.linkedin.com/in/anastasiia-mokhonko/"><img src="assets/icons/linkedin.svg" alt="" width="16" height="16">LinkedIn</a>
+            <a class="chip" href="https://github.com/AnastasiiaMokhonko234301"><img src="assets/icons/github.svg" alt="" width="16" height="16" style="filter:invert(1)">GitHub</a>
+            <a class="chip" href="https://raw.githubusercontent.com/AnastasiiaMokhonko234301/portfolio_projects/main/Resume_Anastasiia_Mokhonko.pdf"><img src="assets/icons/pdf.svg" alt="" width="16" height="16">Resume</a>
+            <a class="chip" href="mailto:mohonko.anastasia@gmail.com">mohonko.anastasia@gmail.com</a>
+          </div>
         </div>
-    </footer>
+      </div>
+      <form class="form rv" style="--d:.1s" action="mailto:mohonko.anastasia@gmail.com" method="post" enctype="text/plain" data-endpoint="https://api.emailjs.com/api/v1.0/email/send-form" novalidate>
+        <input type="hidden" name="service_id" value="service_e1qhqmf">
+        <input type="hidden" name="template_id" value="template_9vrx9mv">
+        <input type="hidden" name="user_id" value="F9UYKjBiLXkfo9toQ">
+        <div class="form__row">
+          <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required><p class="field__err" id="f-name-err" hidden>Write your name.</p></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required><p class="field__err" id="f-email-err" hidden>Write an email with an @, like name@example.com.</p></div>
+        </div>
+        <div class="field"><label for="f-subject">Subject</label><input id="f-subject" name="subject" autocomplete="off" required><p class="field__err" id="f-subject-err" hidden>Write what it is about.</p></div>
+        <div class="field"><label for="f-message">Message</label><textarea id="f-message" name="message" required></textarea><p class="field__err" id="f-message-err" hidden>Write a few words.</p></div>
+        <div><button class="btn" type="submit">Send the message</button></div>
+        <p class="form__status" data-status role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+<a class="next" href="work.html">
+  <div class="wrap"><div><span>Next page</span><b>All ten projects</b></div><i class="next__circle"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></div>
+</a>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M16 30V14"/><path d="M16 14 8 5M16 14l-4-10M16 14V3M16 14l4-10M16 14l8-9M16 14 5 9M16 14l11-5"/><circle cx="16" cy="30" r="1.6" fill="#f2b84b" stroke="none"/></svg><span>Anastasiia Mokhonko</span></a>
+        <p class="muted" style="margin-top:14px;max-width:34ch">Data Science &amp; AI, Amsterdam. On site in the Netherlands, remote worldwide.</p></div>
+      <div><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="internship.html">Vanderlande case</a></li><li><a href="toolkit.html">Toolkit</a></li><li><a href="about.html">About</a></li><li><a href="certificates.html">Certificates</a></li></ul></div>
+      <div><h4>Find me</h4><ul><li><a href="https://www.linkedin.com/in/anastasiia-mokhonko/">LinkedIn</a></li><li><a href="https://github.com/AnastasiiaMokhonko234301">GitHub</a></li><li><a href="https://raw.githubusercontent.com/AnastasiiaMokhonko234301/portfolio_projects/main/Resume_Anastasiia_Mokhonko.pdf">Resume (PDF)</a></li><li><a href="mailto:mohonko.anastasia@gmail.com">Email</a></li></ul></div>
+      <div><h4>Extra</h4><ul><li><a href="toolkit.html#meadow">The meadow game</a></li><li><a href="memes.html">Meme of the day</a></li></ul></div>
+    </div>
+    <div class="foot__legal"><span>&copy; <span data-year>2026</span> Anastasiia Mokhonko</span><span>Product names and logos belong to their owners</span></div>
+    <p class="credits">Dandelion photographs from Wikimedia Commons: Avenue (CC BY-SA 4.0), th_norge (CC BY 4.0), MacrofyStudio (CC BY 4.0), Jakub Fryš (CC BY-SA 4.0). 3D dandelion made with three.js (MIT).</p>
+  </div>
+</footer>
 
-    <script src="main.js"></script>
+<script type="module" src="js/site.js"></script>
+<script type="application/json" id="path-data">[{"short": "BUas, Data Science & AI", "title": "Data Science & AI at Breda University of Applied Sciences", "when": "2023 to 2027", "from": "2023-09-01", "to": "2027-07-01", "color": "#8fb3d9", "text": "The degree behind everything here: computer vision, NLP, explainable AI and a lot of Python. Graduating in 2027.", "img": "resources/web/portrait.jpg", "link": "about.html", "cta": "About me"}, {"short": "Student representative", "title": "Student representative, Degree Programme Committee", "when": "2023 to 2026", "from": "2023-10-01", "to": "2026-06-30", "color": "#9db58a", "text": "Elected to the committee, working with staff to shape the Data Science & AI programme.", "img": "resources/nature/photo-f77659032-500.jpg"}, {"short": "Client projects", "title": "Eight client projects at BUas", "when": "2023 to 2025", "from": "2023-11-01", "to": "2025-07-01", "color": "#e3876f", "text": "ANWB, NAC Breda, NPEC, Content Intelligence Agency, DigiWerkPlaats: models and analyses for real organisations.", "img": "resources/web/nac-football.jpg", "link": "work.html", "cta": "See the projects"}, {"short": "Vanderlande", "title": "Data science intern at Vanderlande", "when": "February to June 2026", "from": "2026-02-01", "to": "2026-06-30", "color": "#f3ecdf", "text": "Built an LLM tool on Databricks that writes the four files of a Data Hub: 81% exact match, 7 to 10 hours saved per hub.", "img": "resources/web/vanderlande.jpg", "link": "internship.html", "cta": "Read the case"}, {"short": "KRAFTON", "title": "Publishing Analytics & AI Workflow Intern at KRAFTON", "when": "2026, now", "from": "2026-10-01", "to": null, "color": "#f2b84b", "start": true, "text": "One dashboard in place of reports spread over tools and exports, in TypeScript, Next.js and Prisma; data in through REST APIs and MCP servers.", "img": "resources/nature/photo-f190957966-500.jpg"}, {"short": "Scaler Global", "title": "Data & Insights at Scaler Global", "when": "Next", "from": "2027-02-01", "to": "2027-12-31", "color": "#f2b84b", "planned": true, "text": "The next role, in data and insights.", "img": "resources/nature/photo-f9819749-500.jpg"}, {"short": "Research paper", "title": "An academic research paper", "when": "Coming up", "from": "2027-01-15", "to": "2027-07-01", "color": "#8fb3d9", "planned": true, "text": "Research written up as a paper in the final year of the degree.", "img": "resources/nature/photo-f180433485-500.jpg"}]</script>
+<script type="module" src="js/dandelion.js"></script>
+<script type="module" src="js/charts.js"></script>
 </body>
 </html>
