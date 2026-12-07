@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#0c1320">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,400&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <script>document.documentElement.classList.add('js');if(sessionStorage.getItem('am-intro'))document.documentElement.classList.add('no-intro')</script>
 </head>
@@ -32,7 +32,7 @@
   <section class="phero" aria-labelledby="ph-h">
     <div class="wrap phero__grid">
       <div class="rv"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Meme of the day</span></nav><p class="kicker">Meme <span data-meme-n>1</span> of 20</p><h1 id="ph-h">A meme of the day</h1><p class="lead">The date picks a new one every day. Can’t wait? Roll one.</p><div class="hero__actions"><button class="btn" type="button" data-meme-roll>Show a random meme</button><a class="btn btn--ghost" href="index.html">Back home</a></div></div>
-      <div class="phero__art rv-img"><img alt="Meme of the day" width="900" height="900"></div>
+      <div class="phero__art rv-img"></div>
     </div>
   </section>
 </main>
@@ -55,7 +55,7 @@
 
 <script type="module" src="js/site.js"></script>
 <script>
-  const N = 20, img = document.querySelector('.phero__art img'), num = document.querySelector('[data-meme-n]');
+  const N = 20, img = document.querySelector('.phero__art').appendChild(Object.assign(document.createElement('img'), { width: 900, height: 900 })), num = document.querySelector('[data-meme-n]');
   img.style.objectFit = 'contain'; img.parentElement.style.background = 'var(--dusk)';
   const day = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5);
   let cur = 0; const show = i => { cur = i; img.src = `resources/memes/meme (${i}).jpg`; img.alt = `Meme ${i} of ${N}`; num.textContent = i; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) img.animate([{ opacity: 0, transform: 'scale(.96) rotate(-1deg)' }, { opacity: 1, transform: 'none' }], { duration: 400, easing: 'cubic-bezier(.22,.8,.2,1)' }); };
