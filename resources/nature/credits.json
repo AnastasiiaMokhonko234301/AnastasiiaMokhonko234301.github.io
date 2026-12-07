@@ -1,0 +1,100 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f9819749-960.jpg",
+   "files": [
+    "photo-f9819749-500.jpg",
+    "photo-f9819749-960.jpg"
+   ],
+   "id": "f9819749",
+   "alt": "Dandelion seed head (Taraxacum officinale)",
+   "by": "Avenue",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Dandelion_seed_head_(Taraxacum_officinale).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f190957966.jpg",
+   "files": [
+    "photo-f190957966-500.jpg",
+    "photo-f190957966-960.jpg",
+    "photo-f190957966.jpg"
+   ],
+   "id": "f190957966",
+   "alt": "Dandelion head with seed",
+   "by": "th_norge",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Dandelion_head_with_seed.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f204044382-500.jpg",
+   "files": [
+    "photo-f204044382-500.jpg"
+   ],
+   "id": "f204044382",
+   "alt": "Dandelion seed heads 2025",
+   "by": "Gayeong2133",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Dandelion_seed_heads_2025.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f204110252-960.jpg",
+   "files": [
+    "photo-f204110252-500.jpg",
+    "photo-f204110252-960.jpg"
+   ],
+   "id": "f204110252",
+   "alt": "Taraxacum officinale (dandelion), dandelion with yellow flowers and a ripe seed head in grass (SaatPilot)",
+   "by": "Steffen Bauer ( www.saatpilot.de )",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Taraxacum_officinale_(dandelion),_dandelion_with_yellow_flowers_and_a_ripe_seed_head_in_grass_(SaatPilot).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f202026220-500.jpg",
+   "files": [
+    "photo-f202026220-500.jpg"
+   ],
+   "id": "f202026220",
+   "alt": "2026.10.14 Dandelion Taraxacum Officinale Seed Head in Thuja Evergreen Shrub",
+   "by": "Agbarto",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:2026.10.14_Dandelion_Taraxacum_Officinale_Seed_Head_in_Thuja_Evergreen_Shrub.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f180433485-500.jpg",
+   "files": [
+    "photo-f180433485-500.jpg"
+   ],
+   "id": "f180433485",
+   "alt": "White dandelion seed head pappus macro fluffy texture",
+   "by": "MacrofyStudio",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:White_dandelion_seed_head_pappus_macro_fluffy_texture.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f77659032-500.jpg",
+   "files": [
+    "photo-f77659032-500.jpg"
+   ],
+   "id": "f77659032",
+   "alt": "Seed head dandelion",
+   "by": "Jakub Fryš",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Seed_head_dandelion.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

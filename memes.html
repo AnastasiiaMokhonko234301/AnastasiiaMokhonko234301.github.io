@@ -1,163 +1,66 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daily Mood Boost - Anastasiia Mokhonko</title>
-    <meta name="robots" content="noindex, nofollow">
-    
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        charcoal: '#2C2C2C',
-                        sage: '#7A8471',
-                        cream: '#F5F3F0',
-                        terracotta: '#C4A484',
-                        bluegray: '#8B9DC3'
-                    }
-                }
-            }
-        }
-    </script>
-    
-    <style>
-        .gradient-text {
-            background: linear-gradient(135deg, #7A8471, #8B9DC3, #C4A484);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .meme-container {
-            animation: fadeIn 0.5s ease-in-out;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.95); }
-            to { opacity: 1; transform: scale(1); }
-        }
-        
-        .glass-effect {
-            backdrop-filter: blur(10px);
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meme of the day · Anastasiia Mokhonko</title>
+<meta name="description" content="A new meme every day, picked by the date.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Meme of the day · Anastasiia Mokhonko">
+<meta property="og:description" content="A new meme every day, picked by the date.">
+<meta property="og:image" content="https://anastasiiamokhonko234301.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0c1320">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,400&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js');if(sessionStorage.getItem('am-intro'))document.documentElement.classList.add('no-intro')</script>
 </head>
-<body class="bg-gradient-to-br from-cream to-gray-100 min-h-screen flex items-center justify-center p-4">
-    <div class="max-w-4xl w-full">
-        <!-- Header -->
-        <div class="text-center mb-8">
-            <h1 class="text-4xl md:text-6xl font-bold mb-4 gradient-text">
-                🎉 Daily Mood Boost 🎉
-            </h1>
-            <p class="text-xl text-gray-600 mb-2">
-                You found the secret page! Here's your meme of the day.
-            </p>
-            <p class="text-sm text-gray-500">
-                New meme automatically loads every day • <span id="meme-number"></span>/20
-            </p>
-        </div>
-
-        <!-- Meme Display -->
-        <div class="meme-container bg-white rounded-2xl shadow-2xl p-8 mb-8">
-            <div class="flex justify-center items-center min-h-[400px]">
-                <img id="daily-meme" src="" alt="Daily Meme" class="max-w-full h-auto rounded-lg shadow-lg">
-            </div>
-        </div>
-
-        <!-- Info and Navigation -->
-        <div class="bg-white rounded-2xl shadow-lg p-6 mb-8">
-            <div class="text-center">
-                <p class="text-gray-600 mb-4">
-                    This meme changes automatically every day based on the date. Come back tomorrow for a new one!
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                    <button onclick="showRandomMeme()" class="bg-sage text-white px-6 py-3 rounded-full hover:bg-opacity-90 transition-all duration-300 transform hover:scale-105">
-                        🎲 Show Random Meme
-                    </button>
-                    <a href="index.html" class="border-2 border-sage text-sage px-6 py-3 rounded-full hover:bg-sage hover:text-white transition-all duration-300 transform hover:scale-105">
-                        ← Back to Portfolio
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Easter Egg Message -->
-        <div class="text-center text-sm text-gray-500">
-            <p>🤫 Shhh... this is a secret page. Share the link if you want to spread the joy!</p>
-            <p class="mt-2">
-                <a href="index.html#contact" class="text-sage hover:underline">Contact me</a> if you enjoyed this little surprise 😊
-            </p>
-        </div>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="index.html" aria-label="Anastasiia Mokhonko, home"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M16 30V14"/><path d="M16 14 8 5M16 14l-4-10M16 14V3M16 14l4-10M16 14l8-9M16 14 5 9M16 14l11-5"/><circle cx="16" cy="30" r="1.6" fill="#f2b84b" stroke="none"/></svg><span>Anastasiia</span></a>
+    <nav class="nav__links" id="menu" aria-label="Main"><a href="index.html">Home</a><a href="work.html">Work</a><a href="toolkit.html">Toolkit</a><a href="about.html">About</a><a href="certificates.html">Certificates</a></nav>
+    <a class="btn nav__cta" href="index.html#contact">Get in touch</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+  <section class="phero" aria-labelledby="ph-h">
+    <div class="wrap phero__grid">
+      <div class="rv"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Meme of the day</span></nav><p class="kicker">Meme <span data-meme-n>1</span> of 20</p><h1 id="ph-h">A meme of the day</h1><p class="lead">The date picks a new one every day. Can’t wait? Roll one.</p><div class="hero__actions"><button class="btn" type="button" data-meme-roll>Show a random meme</button><a class="btn btn--ghost" href="index.html">Back home</a></div></div>
+      <div class="phero__art rv-img"></div>
     </div>
+  </section>
+</main>
+<a class="next" href="toolkit.html#meadow">
+  <div class="wrap"><div><span>Still bored?</span><b>Play the meadow</b></div><i class="next__circle"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></div>
+</a>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M16 30V14"/><path d="M16 14 8 5M16 14l-4-10M16 14V3M16 14l4-10M16 14l8-9M16 14 5 9M16 14l11-5"/><circle cx="16" cy="30" r="1.6" fill="#f2b84b" stroke="none"/></svg><span>Anastasiia Mokhonko</span></a>
+        <p class="muted" style="margin-top:14px;max-width:34ch">Data Science &amp; AI, Amsterdam. On site in the Netherlands, remote worldwide.</p></div>
+      <div><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="internship.html">Vanderlande case</a></li><li><a href="toolkit.html">Toolkit</a></li><li><a href="about.html">About</a></li><li><a href="certificates.html">Certificates</a></li></ul></div>
+      <div><h4>Find me</h4><ul><li><a href="https://www.linkedin.com/in/anastasiia-mokhonko/">LinkedIn</a></li><li><a href="https://github.com/AnastasiiaMokhonko234301">GitHub</a></li><li><a href="https://raw.githubusercontent.com/AnastasiiaMokhonko234301/portfolio_projects/main/Resume_Anastasiia_Mokhonko.pdf">Resume (PDF)</a></li><li><a href="mailto:mohonko.anastasia@gmail.com">Email</a></li></ul></div>
+      <div><h4>Extra</h4><ul><li><a href="toolkit.html#meadow">The meadow game</a></li><li><a href="memes.html">Meme of the day</a></li></ul></div>
+    </div>
+    <div class="foot__legal"><span>&copy; <span data-year>2026</span> Anastasiia Mokhonko</span><span>Product names and logos belong to their owners</span></div>
+    
+  </div>
+</footer>
 
-    <script>
-        // Array of meme filenames
-        const memes = [
-            'resources/memes/meme (1).jpg',
-            'resources/memes/meme (2).jpg',
-            'resources/memes/meme (3).jpg',
-            'resources/memes/meme (4).jpg',
-            'resources/memes/meme (5).jpg',
-            'resources/memes/meme (6).jpg',
-            'resources/memes/meme (7).jpg',
-            'resources/memes/meme (8).jpg',
-            'resources/memes/meme (9).jpg',
-            'resources/memes/meme (10).jpg',
-            'resources/memes/meme (11).jpg',
-            'resources/memes/meme (12).jpg',
-            'resources/memes/meme (13).jpg',
-            'resources/memes/meme (14).jpg',
-            'resources/memes/meme (15).jpg',
-            'resources/memes/meme (16).jpg',
-            'resources/memes/meme (17).jpg',
-            'resources/memes/meme (18).jpg',
-            'resources/memes/meme (19).jpg',
-            'resources/memes/meme (20).jpg'
-        ];
-
-        // Get meme index based on day of year
-        function getDayOfYear() {
-            const now = new Date();
-            const start = new Date(now.getFullYear(), 0, 0);
-            const diff = now - start;
-            const oneDay = 1000 * 60 * 60 * 24;
-            return Math.floor(diff / oneDay);
-        }
-
-        // Load daily meme
-        function loadDailyMeme() {
-            const dayOfYear = getDayOfYear();
-            const memeIndex = dayOfYear % memes.length;
-            
-            document.getElementById('daily-meme').src = memes[memeIndex];
-            document.getElementById('meme-number').textContent = (memeIndex + 1);
-        }
-
-        // Show random meme
-        function showRandomMeme() {
-            const randomIndex = Math.floor(Math.random() * memes.length);
-            document.getElementById('daily-meme').src = memes[randomIndex];
-            document.getElementById('meme-number').textContent = (randomIndex + 1);
-            
-            // Add animation
-            const memeContainer = document.querySelector('.meme-container');
-            memeContainer.style.animation = 'none';
-            setTimeout(() => {
-                memeContainer.style.animation = 'fadeIn 0.5s ease-in-out';
-            }, 10);
-        }
-
-        // Load meme on page load
-        loadDailyMeme();
-    </script>
+<script type="module" src="js/site.js"></script>
+<script>
+  const N = 20, img = document.querySelector('.phero__art').appendChild(Object.assign(document.createElement('img'), { width: 900, height: 900 })), num = document.querySelector('[data-meme-n]');
+  img.style.objectFit = 'contain'; img.parentElement.style.background = 'var(--dusk)';
+  const day = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5);
+  let cur = 0; const show = i => { cur = i; img.src = `resources/memes/meme (${i}).jpg`; img.alt = `Meme ${i} of ${N}`; num.textContent = i; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) img.animate([{ opacity: 0, transform: 'scale(.96) rotate(-1deg)' }, { opacity: 1, transform: 'none' }], { duration: 400, easing: 'cubic-bezier(.22,.8,.2,1)' }); };
+  show((day % N) + 1);
+  document.querySelector('[data-meme-roll]').addEventListener('click', () => { let i; do { i = 1 + Math.floor(Math.random() * N); } while (i === cur); show(i); });
+</script>
 </body>
 </html>
