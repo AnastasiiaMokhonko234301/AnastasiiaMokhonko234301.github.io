@@ -3,64 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Meme of the day · Anastasiia Mokhonko</title>
-<meta name="description" content="A new meme every day, picked by the date.">
+<title>Meme of the day, Anastasiia Mokhonko</title>
+<meta name="description" content="One meme a day, picked by the date.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Meme of the day · Anastasiia Mokhonko">
-<meta property="og:description" content="A new meme every day, picked by the date.">
+<meta property="og:title" content="Meme of the day, Anastasiia Mokhonko">
+<meta property="og:description" content="One meme a day, picked by the date.">
 <meta property="og:image" content="https://anastasiiamokhonko234301.github.io/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e6ecee">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0c1320">
+<script>document.documentElement.classList.add('html-js');try{document.documentElement.dataset.time=localStorage.getItem('am-time')||'day'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,400&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&family=Martian+Mono:wdth,wght@75..112.5,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
-<script>document.documentElement.classList.add('js');if(sessionStorage.getItem('am-intro'))document.documentElement.classList.add('no-intro')</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav">
-  <div class="wrap nav__in">
-    <a class="brand" href="index.html" aria-label="Anastasiia Mokhonko, home"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M16 30V14"/><path d="M16 14 8 5M16 14l-4-10M16 14V3M16 14l4-10M16 14l8-9M16 14 5 9M16 14l11-5"/><circle cx="16" cy="30" r="1.6" fill="#f2b84b" stroke="none"/></svg><span>Anastasiia</span></a>
-    <nav class="nav__links" id="menu" aria-label="Main"><a href="index.html">Home</a><a href="work.html">Work</a><a href="toolkit.html">Toolkit</a><a href="about.html">About</a><a href="certificates.html">Certificates</a></nav>
-    <a class="btn nav__cta" href="index.html#contact">Get in touch</a>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
-  </div>
-</header>
+<header class="nav"><div class="wrap nav__in">
+  <a class="brand" href="index.html">Anastasiia <span>Mokhonko</span></a>
+  <nav class="nav__links" id="menu" aria-label="Main"><a href="work.html">Work</a><a href="toolkit.html">Toolkit</a><a href="about.html">About</a><a href="certificates.html">Certificates</a><a href="index.html#contact">Contact</a></nav>
+  <button class="nav__tool" type="button" data-time-toggle>Night</button>
+  <button class="nav__tool" type="button" data-shell aria-label="Open the command line" title="Command line (press /)">&gt;_</button>
+  <button class="nav__tool nav__toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</div></header>
 <main id="main">
-  <section class="phero" aria-labelledby="ph-h">
-    <div class="wrap phero__grid">
-      <div class="rv"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Meme of the day</span></nav><p class="kicker">Meme <span data-meme-n>1</span> of 20</p><h1 id="ph-h">A meme of the day</h1><p class="lead">The date picks a new one every day. Can’t wait? Roll one.</p><div class="hero__actions"><button class="btn" type="button" data-meme-roll>Show a random meme</button><a class="btn btn--ghost" href="index.html">Back home</a></div></div>
-      <div class="phero__art rv-img"></div>
-    </div>
-  </section>
+<section class="top top--split g-wall" aria-labelledby="ph-h" style="min-height:calc(100svh - var(--nav-h))"><div class="wrap top__in">
+  <div class="top__txt"><h1 id="ph-h">A meme of the day</h1><p class="lead">The date picks a new one every day. Can’t wait? Roll one.</p><p class="quiet">Meme <span data-meme-n>1</span> of 20</p><div class="row"><button class="btn" type="button" data-meme-roll>Show a random meme</button><a class="btn btn--line" href="index.html">Back home</a></div><div class="orchid-spot "><button class="orchid" type="button" data-orchid="monkey" aria-label="Pick the orchid"><canvas aria-hidden="true"></canvas></button><p class="orchid__note" role="status"></p></div></div>
+  <figure class="pic meme"></figure>
+</div></section>
 </main>
-<a class="next" href="toolkit.html#meadow">
-  <div class="wrap"><div><span>Still bored?</span><b>Play the meadow</b></div><i class="next__circle"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></div>
-</a>
-<footer class="foot">
-  <div class="wrap">
-    <div class="foot__grid">
-      <div><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M16 30V14"/><path d="M16 14 8 5M16 14l-4-10M16 14V3M16 14l4-10M16 14l8-9M16 14 5 9M16 14l11-5"/><circle cx="16" cy="30" r="1.6" fill="#f2b84b" stroke="none"/></svg><span>Anastasiia Mokhonko</span></a>
-        <p class="muted" style="margin-top:14px;max-width:34ch">Data Science &amp; AI, Amsterdam. On site in the Netherlands, remote worldwide.</p></div>
-      <div><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="internship.html">Vanderlande case</a></li><li><a href="toolkit.html">Toolkit</a></li><li><a href="about.html">About</a></li><li><a href="certificates.html">Certificates</a></li></ul></div>
-      <div><h4>Find me</h4><ul><li><a href="https://www.linkedin.com/in/anastasiia-mokhonko/">LinkedIn</a></li><li><a href="https://github.com/AnastasiiaMokhonko234301">GitHub</a></li><li><a href="https://raw.githubusercontent.com/AnastasiiaMokhonko234301/portfolio_projects/main/Resume_Anastasiia_Mokhonko.pdf">Resume (PDF)</a></li><li><a href="mailto:mohonko.anastasia@gmail.com">Email</a></li></ul></div>
-      <div><h4>Extra</h4><ul><li><a href="toolkit.html#meadow">The meadow game</a></li><li><a href="memes.html">Meme of the day</a></li></ul></div>
-    </div>
-    <div class="foot__legal"><span>&copy; <span data-year>2026</span> Anastasiia Mokhonko</span><span>Product names and logos belong to their owners</span></div>
-    
+<a class="next" href="booth.html"><div class="wrap"><span>Still here?</span><b>Try the booth</b></div></a>
+<footer class="foot"><div class="wrap">
+  <div class="foot__grid">
+    <div><h2>Anastasiia Mokhonko</h2><p style="max-width:34ch">Data science and AI, Amsterdam. On site in the Netherlands, remote worldwide.</p></div>
+    <div><h2>Pages</h2><ul><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="krafton.html">KRAFTON case</a></li><li><a href="internship.html">Vanderlande case</a></li><li><a href="toolkit.html">Toolkit</a></li><li><a href="about.html">About</a></li><li><a href="certificates.html">Certificates</a></li></ul></div>
+    <div><h2>Find me</h2><ul><li><a href="https://www.linkedin.com/in/anastasiia-mokhonko/">LinkedIn</a></li><li><a href="https://github.com/AnastasiiaMokhonko234301">GitHub</a></li><li><a href="https://raw.githubusercontent.com/AnastasiiaMokhonko234301/portfolio_projects/main/Resume_Anastasiia_Mokhonko.pdf">Resume (PDF)</a></li><li><a href="mailto:mohonko.anastasia@gmail.com">Email</a></li></ul></div>
+    <div><h2>For fun</h2><ul><li><a href="booth.html">Character booth</a></li><li><a href="toolkit.html#meadow">Word game</a></li><li><a href="memes.html">Meme of the day</a></li><li>Orchids found: <span data-orchid-count>0 of 8</span></li><li><button class="linkish" type="button" data-guide-toggle>Send the guide home</button></li></ul></div>
   </div>
-</footer>
-
-<script type="module" src="js/site.js"></script>
-<script>
-  const N = 20, img = document.querySelector('.phero__art').appendChild(Object.assign(document.createElement('img'), { width: 900, height: 900 })), num = document.querySelector('[data-meme-n]');
-  img.style.objectFit = 'contain'; img.parentElement.style.background = 'var(--dusk)';
+  <div class="foot__legal"><span>&copy; <span data-year>2026</span> Anastasiia Mokhonko</span><span>3D with three.js (MIT).</span><span>Product names belong to their owners.</span></div>
+</div></footer>
+<script type="module">
+  import { reveal } from './js/resolve.js';
+  const N = 20, box = document.querySelector('.meme'), num = document.querySelector('[data-meme-n]');
   const day = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5);
-  let cur = 0; const show = i => { cur = i; img.src = `resources/memes/meme (${i}).jpg`; img.alt = `Meme ${i} of ${N}`; num.textContent = i; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) img.animate([{ opacity: 0, transform: 'scale(.96) rotate(-1deg)' }, { opacity: 1, transform: 'none' }], { duration: 400, easing: 'cubic-bezier(.22,.8,.2,1)' }); };
+  let cur = 0;
+  const show = i => { cur = i; const img = Object.assign(new Image(), { src: `resources/memes/meme (${i}).jpg`, alt: `Meme ${i} of ${N}` }); img.dataset.ascii = ''; box.replaceChildren(img); num.textContent = i; reveal(img); };
   show((day % N) + 1);
   document.querySelector('[data-meme-roll]').addEventListener('click', () => { let i; do { i = 1 + Math.floor(Math.random() * N); } while (i === cur); show(i); });
 </script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/guide.js"></script>
 </body>
 </html>

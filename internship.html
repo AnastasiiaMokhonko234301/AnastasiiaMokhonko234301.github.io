@@ -3,79 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vanderlande case: a Data Hub generator · Anastasiia Mokhonko</title>
-<meta name="description" content="An LLM tool on Databricks that writes the four files of a Vanderlande Data Hub from one Excel sheet. 81% exact match on 12 hubs.">
+<title>Data Hub generator at Vanderlande, a case study</title>
+<meta name="description" content="How an LLM tool on Databricks writes the four files of a Data Hub: 81% exact match, 7 to 10 hours saved per hub.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Vanderlande case: a Data Hub generator · Anastasiia Mokhonko">
-<meta property="og:description" content="An LLM tool on Databricks that writes the four files of a Vanderlande Data Hub from one Excel sheet. 81% exact match on 12 hubs.">
+<meta property="og:title" content="Data Hub generator at Vanderlande, a case study">
+<meta property="og:description" content="How an LLM tool on Databricks writes the four files of a Data Hub: 81% exact match, 7 to 10 hours saved per hub.">
 <meta property="og:image" content="https://anastasiiamokhonko234301.github.io/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e6ecee">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0c1320">
+<script>document.documentElement.classList.add('html-js');try{document.documentElement.dataset.time=localStorage.getItem('am-time')||'day'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,400&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&family=Martian+Mono:wdth,wght@75..112.5,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
-<script>document.documentElement.classList.add('js');if(sessionStorage.getItem('am-intro'))document.documentElement.classList.add('no-intro')</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav">
-  <div class="wrap nav__in">
-    <a class="brand" href="index.html" aria-label="Anastasiia Mokhonko, home"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M16 30V14"/><path d="M16 14 8 5M16 14l-4-10M16 14V3M16 14l4-10M16 14l8-9M16 14 5 9M16 14l11-5"/><circle cx="16" cy="30" r="1.6" fill="#f2b84b" stroke="none"/></svg><span>Anastasiia</span></a>
-    <nav class="nav__links" id="menu" aria-label="Main"><a href="index.html">Home</a><a href="work.html">Work</a><a href="toolkit.html">Toolkit</a><a href="about.html">About</a><a href="certificates.html">Certificates</a></nav>
-    <a class="btn nav__cta" href="index.html#contact">Get in touch</a>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
-  </div>
-</header>
+<header class="nav"><div class="wrap nav__in">
+  <a class="brand" href="index.html">Anastasiia <span>Mokhonko</span></a>
+  <nav class="nav__links" id="menu" aria-label="Main"><a href="work.html" aria-current="page">Work</a><a href="toolkit.html">Toolkit</a><a href="about.html">About</a><a href="certificates.html">Certificates</a><a href="index.html#contact">Contact</a></nav>
+  <button class="nav__tool" type="button" data-time-toggle>Night</button>
+  <button class="nav__tool" type="button" data-shell aria-label="Open the command line" title="Command line (press /)">&gt;_</button>
+  <button class="nav__tool nav__toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</div></header>
 <main id="main">
-  <section class="phero" aria-labelledby="ph-h">
-    <div class="wrap phero__grid">
-      <div class="rv"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="work.html">Work</a><span aria-hidden="true">/</span><span aria-current="page">Vanderlande</span></nav><p class="kicker">Vanderlande · February to June 2026</p><h1 id="ph-h">A Data Hub generator for Vanderlande</h1><p class="lead">One Excel sheet in, four files out, inside Databricks.</p><div class="hero__meta"><span class="chip chip--pollen"><i></i>81% exact match</span><span class="chip"><i></i>7 to 10 hours saved per hub</span></div></div>
-      <div class="phero__art rv-img"><img src="resources/web/vanderlande.jpg" alt="The Vanderlande head office in Veghel"></div>
-    </div>
-  </section>
-  <section class="sec sec--dusk" style="padding: clamp(96px, 12vw, 180px) var(--pad)" aria-labelledby="flow-h">
-    <div class="wrap">
-      <div class="sec__head rv"><h2 id="flow-h">How the generator works</h2></div>
-      <ol class="flow"><li class="rv" style="--d:0.00s"><h3>Read the sheet</h3><p>The Excel mapping document: fields, keys, paths.</p></li><li class="rv" style="--d:0.08s"><h3>mapping.py</h3><p>Fields, schemas and key flags, by rule.</p></li><li class="rv" style="--d:0.16s"><h3>pipeline.json</h3><p>Unity Catalog paths, by rule.</p></li><li class="rv" style="--d:0.24s"><h3>dp00XXX.json</h3><p>Metadata from a template.</p></li><li class="rv is-llm" style="--d:0.32s"><h3>The notebook</h3><p>Llama 3.3 70B writes the PySpark, then a review checks it.</p></li></ol>
-    </div>
-  </section>
-  <section class="sec sec--paper" style="padding: clamp(96px, 12vw, 180px) var(--pad)" aria-labelledby="res-h">
-    <div class="wrap numbers">
-      <div class="rv" style="display:grid;gap:24px"><p class="kicker">Results on 12 real hubs</p><h2 id="res-h">Compared with a general assistant</h2>
-        <div class="big-stats"><div><b>81%</b><span>exact match with hand-written files</span></div><div><b>59</b><span>unit tests</span></div><div><b>11+</b><span>domains</span></div><div><b>12</b><span>hubs tested</span></div></div></div>
-      <div data-in style="color:#0c1320" data-bars="vs-data"></div>
-    </div>
-  </section>
-  <section class="sec" aria-labelledby="stack-h">
-    <div class="wrap split">
-      <div class="rv" style="display:grid;gap:24px"><p class="kicker">Stack and team</p><h2 id="stack-h">All inside Databricks</h2>
-        <p class="lead">No data leaves the workspace. Gradio 5 on Databricks Apps is the front; a SAFe release train and a wiki carried the rest.</p>
-        <div class="hero__meta"><span class="chip"><img src="assets/icons/databricks.svg" alt="" width="18" height="18">Databricks</span><span class="chip"><img src="assets/icons/meta.svg" alt="" width="18" height="18">Llama 3.3 70B</span><span class="chip"><img src="assets/icons/mlflow.svg" alt="" width="18" height="18">MLflow Deployments</span><span class="chip"><img src="assets/icons/python.svg" alt="" width="18" height="18">Python</span><span class="chip"><img src="assets/icons/apache-spark.svg" alt="" width="18" height="18">PySpark</span><span class="chip"><img src="assets/icons/git.svg" alt="" width="18" height="18">Git</span></div></div>
-      <div class="pic rv-img" style="aspect-ratio:4/3"><img src="resources/nature/photo-f204110252-960.jpg" alt="Dandelions in flower and in seed in the grass" loading="lazy"></div>
-    </div>
-  </section>
+<section class="top top--split g-wall" aria-labelledby="ph-h"><div class="wrap top__in">
+  <div class="top__txt"><p class="client">Vanderlande, February to June 2026</p><h1 id="ph-h">A Data Hub generator</h1><p class="lead">One Excel sheet in, four files out, inside Databricks. It saves 7 to 10 hours per hub.</p></div>
+  <div class="look"><figure class="art"><img class="art__clean" src="resources/art/van-clean.webp" alt="" loading="lazy" decoding="async" width="1600" height="1200"><img class="art__chars" data-ascii src="resources/art/van.webp" alt="One sheet goes into a blue machine on a conveyor belt and four files come out, with a fluffy white llama standing behind the last one" loading="lazy" decoding="async" width="1600" height="1200"></figure><div class="proof"><figure class="dia" style="--c:40"><pre role="img" aria-label="Diagram: one Excel sheet becomes four Data Hub files; Llama 3.3 70B writes the notebook">
+                       +---------------+
+              rules    | mapping.py    |
+            +---------&gt;|               |
+            |          +---------------+
++--------+  | rules    +---------------+
+|        |  +---------&gt;| pipeline.json |
+| Excel  |--+          +---------------+
+| sheet  |  | template +---------------+
+|        |  +---------&gt;| dp00XXX.json  |
++--------+  |          +---------------+
+            | Llama    #################
+            +=========&gt;# notebook.py   #
+                       #################</pre></figure></div><button class="btn btn--line" type="button" data-check="See the diagram" aria-pressed="false">See the diagram<span class="sr-only">: Data Hub generator on Llama</span></button></div>
+</div></section>
+<div class="edge" style="--from:var(--wall);--to:var(--hedge)" aria-hidden="true"><pre></pre></div>
+<section class="sec g-hedge" aria-labelledby="flow-h"><div class="wrap">
+  <div class="sec__head"><h2 id="flow-h">How the generator works</h2><div class="orchid-spot "><button class="orchid" type="button" data-orchid="cymbidium" aria-label="Pick the orchid"><canvas aria-hidden="true"></canvas></button><p class="orchid__note" role="status"></p></div></div>
+  <ol class="steps"><li><h3>Read the sheet</h3><p>The Excel mapping document: fields, keys, paths.</p></li><li><h3>mapping.py</h3><p>Fields, schemas and key flags, by rule.</p></li><li><h3>pipeline.json</h3><p>Unity Catalog paths, by rule.</p></li><li><h3>dp00XXX.json</h3><p>Metadata from a template.</p></li><li class="is-llm"><h3>The notebook</h3><p>Llama 3.3 70B writes the PySpark, then a review checks it.</p></li></ol>
+</div></section>
+<div class="edge" style="--from:var(--hedge);--to:var(--skirt)" aria-hidden="true"><pre></pre></div>
+<section class="sec g-skirt" aria-labelledby="res-h"><div class="wrap split">
+  <div><h2 id="res-h">Compared with a general assistant</h2><p class="quiet">Results on 12 real hubs.</p>
+  <div class="stats"><div><b>81%</b><span>exact match with hand-written files</span></div><div><b>59</b><span>unit tests</span></div><div><b>11+</b><span>domains</span></div><div><b>12</b><span>hubs tested</span></div></div></div>
+  <div class="bars" data-bars="vs-data"></div>
+</div></section>
+<div class="edge" style="--from:var(--skirt);--to:var(--wall)" aria-hidden="true"><pre></pre></div>
+<section class="sec g-wall" aria-labelledby="stack-h"><div class="wrap split">
+  <div><h2 id="stack-h">All inside Databricks</h2><p class="lead">No data leaves the workspace. Gradio 5 on Databricks Apps is the front; a SAFe release train and a wiki carried the rest.</p><p class="uses">Made with Databricks, Llama 3.3 70B, MLflow Deployments, Python, PySpark and Git</p></div>
+  <figure class="pic pic--photo" style="aspect-ratio:4/3"><img data-ascii src="resources/web/vanderlande.jpg" alt="The Vanderlande head office in Veghel" loading="lazy"></figure>
+</div></section>
 </main>
-<a class="next" href="about.html">
-  <div class="wrap"><div><span>Next page</span><b>About me</b></div><i class="next__circle"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></div>
-</a>
-<footer class="foot">
-  <div class="wrap">
-    <div class="foot__grid">
-      <div><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M16 30V14"/><path d="M16 14 8 5M16 14l-4-10M16 14V3M16 14l4-10M16 14l8-9M16 14 5 9M16 14l11-5"/><circle cx="16" cy="30" r="1.6" fill="#f2b84b" stroke="none"/></svg><span>Anastasiia Mokhonko</span></a>
-        <p class="muted" style="margin-top:14px;max-width:34ch">Data Science &amp; AI, Amsterdam. On site in the Netherlands, remote worldwide.</p></div>
-      <div><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="internship.html">Vanderlande case</a></li><li><a href="toolkit.html">Toolkit</a></li><li><a href="about.html">About</a></li><li><a href="certificates.html">Certificates</a></li></ul></div>
-      <div><h4>Find me</h4><ul><li><a href="https://www.linkedin.com/in/anastasiia-mokhonko/">LinkedIn</a></li><li><a href="https://github.com/AnastasiiaMokhonko234301">GitHub</a></li><li><a href="https://raw.githubusercontent.com/AnastasiiaMokhonko234301/portfolio_projects/main/Resume_Anastasiia_Mokhonko.pdf">Resume (PDF)</a></li><li><a href="mailto:mohonko.anastasia@gmail.com">Email</a></li></ul></div>
-      <div><h4>Extra</h4><ul><li><a href="toolkit.html#meadow">The meadow game</a></li><li><a href="memes.html">Meme of the day</a></li></ul></div>
-    </div>
-    <div class="foot__legal"><span>&copy; <span data-year>2026</span> Anastasiia Mokhonko</span><span>Product names and logos belong to their owners</span></div>
-    <p class="credits">Dandelion photograph: Steffen Bauer, Wikimedia Commons, CC BY 4.0.</p>
+<a class="next" href="toolkit.html"><div class="wrap"><span>Next page</span><b>Toolkit</b></div></a>
+<footer class="foot"><div class="wrap">
+  <div class="foot__grid">
+    <div><h2>Anastasiia Mokhonko</h2><p style="max-width:34ch">Data science and AI, Amsterdam. On site in the Netherlands, remote worldwide.</p></div>
+    <div><h2>Pages</h2><ul><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="krafton.html">KRAFTON case</a></li><li><a href="internship.html">Vanderlande case</a></li><li><a href="toolkit.html">Toolkit</a></li><li><a href="about.html">About</a></li><li><a href="certificates.html">Certificates</a></li></ul></div>
+    <div><h2>Find me</h2><ul><li><a href="https://www.linkedin.com/in/anastasiia-mokhonko/">LinkedIn</a></li><li><a href="https://github.com/AnastasiiaMokhonko234301">GitHub</a></li><li><a href="https://raw.githubusercontent.com/AnastasiiaMokhonko234301/portfolio_projects/main/Resume_Anastasiia_Mokhonko.pdf">Resume (PDF)</a></li><li><a href="mailto:mohonko.anastasia@gmail.com">Email</a></li></ul></div>
+    <div><h2>For fun</h2><ul><li><a href="booth.html">Character booth</a></li><li><a href="toolkit.html#meadow">Word game</a></li><li><a href="memes.html">Meme of the day</a></li><li>Orchids found: <span data-orchid-count>0 of 8</span></li><li><button class="linkish" type="button" data-guide-toggle>Send the guide home</button></li></ul></div>
   </div>
-</footer>
-
-<script type="module" src="js/site.js"></script>
+  <div class="foot__legal"><span>&copy; <span data-year>2026</span> Anastasiia Mokhonko</span><span>3D with three.js (MIT).</span><span>Product names belong to their owners.</span></div>
+</div></footer>
 <script type="application/json" id="vs-data">[{"name": "Data Hub generator", "metric": "correct on structured tasks", "value": 98, "color": "#f2b84b"}, {"name": "M365 Copilot", "metric": "same tasks", "value": 80, "color": "#8fb3d9"}]</script>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/resolve.js"></script>
 <script type="module" src="js/charts.js"></script>
+<script type="module" src="js/guide.js"></script>
 </body>
 </html>
