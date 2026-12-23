@@ -46,7 +46,8 @@ export async function actor(canvas, { cell = h => Math.max(5, Math.min(9, h / 62
 document.querySelectorAll('[data-creature]').forEach(host => start(host).catch(e => { host.classList.add('is-flat'); console.warn('creature:', e); }));
 
 async function start(host) {
-  const { st, bot, u } = await actor(host.querySelector('canvas'));
+  // asleep it is long and low, so the camera moves down and to the side
+  const nap = host.dataset.creature === 'Flop', { st, bot, u } = await actor(host.querySelector('canvas'), nap ? { frame: (w, h) => ({ x: .1, y: 1.9, tall: Math.max(6.4, 8.6 / (w / h)) }) } : {});
   addEventListener('pointermove', e => {
     if (!st.visible) return;
     const r = host.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;

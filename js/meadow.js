@@ -13,7 +13,8 @@ if (box) {
   const score = document.querySelector('[data-score]');
   const say = box.querySelector('[data-say]') || fact;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let ri = 0, picked = [], word = '';
+  let ri = 0, picked = [], word = '', turn = 0;
+  const later = ms => { clearTimeout(turn); turn = setTimeout(() => { turn = 0; next(); }, ms); };   // one change of round at a time
 
   // flowers in characters; the letter sits in the middle
   const HEADS = ['\\ | /\n-(   )-\n/ | \\', '. * .\n*(   )*\n\' * \'', '{ ~ }\n{(   )}\n{ ~ }', 'o 0 o\n0(   )0\no 0 o'];
@@ -53,7 +54,7 @@ if (box) {
   }
 
   function pick(b) {
-    if (picked.length >= word.length || b.classList.contains('is-picked')) return;
+    if (turn || !done.hidden || picked.length >= word.length || b.classList.contains('is-picked')) return;
     picked.push(b); b.classList.add('is-picked');
     const s = slots.children[picked.length - 1]; s.textContent = b.dataset.ch; s.classList.add('is-filled');
     if (picked.length === word.length) check();
@@ -71,7 +72,7 @@ if (box) {
       field.querySelectorAll('.flower').forEach((f, i) => { f.classList.remove('is-picked'); setTimeout(() => f.classList.add('is-bloom'), i * 40); });
       const c = document.createElement('span'); c.className = 'chip'; c.textContent = rounds[ri].word; found.append(c);
       score.textContent = found.children.length;
-      setTimeout(next, 2600);
+      later(2600);
     } else {
       slots.classList.add('is-wrong');
       say.textContent = `Not quite: ${guess}. Try again.`;
@@ -83,11 +84,11 @@ if (box) {
     if (ri >= rounds.length) { done.hidden = false; field.querySelectorAll('.flower').forEach(f => f.tabIndex = -1); done.focus(); return; }
     round();
   }
-  box.querySelector('[data-clear]').addEventListener('click', clear);
-  box.querySelector('[data-skip]').addEventListener('click', () => { fact.textContent = `It was ${rounds[ri].word}. ${rounds[ri].fact}`; setTimeout(next, 2200); });
+  box.querySelector('[data-clear]').addEventListener('click', () => { if (!turn) clear(); });
+  box.querySelector('[data-skip]').addEventListener('click', () => { if (turn || !done.hidden) return; fact.textContent = `It was ${rounds[ri].word}. ${rounds[ri].fact}`; later(2200); });
   box.querySelector('[data-hint]').addEventListener('click', () => {
     // pick the next right letter for you
-    const need = word[picked.length]; if (!need) return;
+    const need = word[picked.length]; if (!need || turn || !done.hidden) return;
     const f = [...field.querySelectorAll('.flower:not(.is-picked)')].find(x => x.dataset.ch === need);
     if (f) pick(f);
   });
@@ -96,7 +97,7 @@ if (box) {
     if (!box.contains(document.activeElement) && !box.matches(':hover')) return;
     if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
     const ch = e.key.toUpperCase();
-    if (e.key === 'Backspace') { const b = picked.pop(); if (b) { b.classList.remove('is-picked'); const s = slots.children[picked.length]; s.textContent = ''; s.classList.remove('is-filled'); } return; }
+    if (e.key === 'Backspace') { if (turn) return; const b = picked.pop(); if (b) { b.classList.remove('is-picked'); const s = slots.children[picked.length]; s.textContent = ''; s.classList.remove('is-filled'); } return; }
     if (!/^[A-Z]$/.test(ch)) return;
     const f = [...field.querySelectorAll('.flower:not(.is-picked)')].find(x => x.dataset.ch === ch);
     if (f) pick(f);

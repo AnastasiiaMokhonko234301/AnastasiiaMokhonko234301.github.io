@@ -4,6 +4,7 @@ import { actor } from './stand.js';
 import { reduce } from './glyphs.js';
 import { KINDS, found, missing } from './orchids.js';
 
+const W = () => document.documentElement.clientWidth;   // without the scrollbar
 const mem = (s, k, v) => { try { if (v === undefined) return s.getItem(k); s.setItem(k, v); } catch { return null; } };
 const here = location.pathname.split('/').pop() || 'index.html', $$ = (q, e = document) => [...e.querySelectorAll(q)];
 const PAGES = [['index.html', 'Home', 'Back to the garden.'], ['work.html', 'Work', 'Ten projects, with the real output behind each picture.'], ['krafton.html', 'KRAFTON', 'The internship going on right now.'], ['internship.html', 'Vanderlande', 'A tool that writes files so people don’t have to.'], ['toolkit.html', 'Toolkit', '21 tools on one tree. There is a word game too.'], ['about.html', 'About', 'Who made all this, and how it was thought through.'], ['certificates.html', 'Certificates', 'Courses taken beside the degree.'], ['index.html#contact', 'Contact', 'Write a message. It will be read.'], ['booth.html', 'Booth', 'Turn your own picture into characters.']];
@@ -20,15 +21,26 @@ async function make() {
   document.body.insertAdjacentHTML('beforeend', `<aside class="pal is-away" aria-label="Guide"><div class="pal__stage"><canvas aria-hidden="true"></canvas></div><button class="pal__body" type="button" aria-expanded="false" aria-controls="pal-menu" aria-label="Your guide. Open the menu"></button></aside>
 <div class="pal__say" role="status" hidden></div><div class="pal__menu" id="pal-menu" role="dialog" aria-label="Where to?" hidden></div>`);
   const pal = document.querySelector('.pal'), body = pal.querySelector('.pal__body'), say = document.querySelector('.pal__say'), menu = document.querySelector('.pal__menu');
-  const { st, bot } = await actor(pal.querySelector('canvas'), { cell: () => innerWidth < 700 ? 3.6 : 4.2, dpr: 2, frame: (w, h) => ({ x: .3, y: 2.95, tall: 7.0 }) });
-  const small = () => innerWidth < 700, half = () => pal.offsetWidth / 2, unit = () => pal.offsetHeight / 7.0;
-  const clamp = v => Math.max(half() * .62, Math.min(innerWidth - half() * (innerWidth < 700 ? 1 : .8), v));
-  let x = clamp(+mem(sessionStorage, 'am-guide-x') || innerWidth - 120), goal = x, running = false, idle = 0, asleep = false, away = true, open = false, gone = false, mx = x, my = 0, hush = 0;
-  const put = () => { pal.style.transform = `translate3d(${(x - half()).toFixed(1)}px,0,0)`; const w = say.offsetWidth, m = menu.offsetWidth, edge = (e, b) => Math.max(10, Math.min(innerWidth - b - 10, e - b * .5)); say.style.transform = `translate3d(${edge(x, w)}px,0,0)`; menu.style.transform = `translate3d(${edge(x, m)}px,0,0)`; };
+  const { st, bot } = await actor(pal.querySelector('canvas'), { cell: () => W() < 700 ? 3.6 : 4.2, dpr: 2, frame: (w, h) => ({ x: .3, y: 2.95, tall: 7.0 }) });
+  const small = () => W() < 700, half = () => pal.offsetWidth / 2, unit = () => pal.offsetHeight / 7.0;
+  const clamp = v => Math.max(half() * .62, Math.min(W() - half() * (W() < 700 ? 1 : .8), v));
+  let x = clamp(+mem(sessionStorage, 'am-guide-x') || W() - 120), goal = x, running = false, idle = 0, asleep = false, away = true, open = false, gone = false, mx = x, my = 0, hush = 0, lean = .5;
+  const edge = (b, k = .5) => Math.max(10, Math.min(W() - b - 10, x - b * k));
+  const put = () => { pal.style.transform = `translate3d(${(x - half()).toFixed(1)}px,0,0)`; say.style.transform = `translate3d(${edge(say.offsetWidth, lean)}px,0,0)`; menu.style.transform = `translate3d(${edge(menu.offsetWidth)}px,0,0)`; };
 
   /* speaking */
-  let sayT = 0; const quiet = () => { say.hidden = true; };
-  const speak = (html, ms = 5200) => { if (away || open || gone) return false; say.innerHTML = html; say.hidden = false; put(); clearTimeout(sayT); sayT = setTimeout(quiet, ms); return true; };
+  let sayT = 0, said = 0; const quiet = () => { say.hidden = true; };
+  // as wide as its words, and leaning to the side where it covers the least text
+  const fit = () => { say.style.width = ''; const r = document.createRange(); r.selectNodeContents(say); say.style.width = Math.ceil(r.getBoundingClientRect().width) + 30 + 'px'; };
+  const TEXT = 'p, h1, h2, h3, li, dt, dd, b, span, strong, figcaption, pre, a, button, label, input, textarea';
+  const place = () => {
+    if (say.hidden) return; const w = say.offsetWidth, b = say.getBoundingClientRect(); let low = 1e9;
+    for (const k of [.5, .7, .3, .88, .12]) {
+      let n = 0; const l = edge(w, k); for (let i = 0; i <= 6; i++) for (const y of [b.top + 3, (b.top + b.bottom) / 2, b.bottom - 3]) if (document.elementsFromPoint(l + 2 + (w - 4) * i / 6, y).find(q => !q.closest('.pal,.pal__say,.pal__menu'))?.matches(TEXT)) n++;
+      if (n < low) { low = n; lean = k; } if (!n) break;
+    } put();
+  };
+  const speak = (html, ms = 5200) => { if (away || open || gone) return false; said = scrollY; say.innerHTML = html; say.hidden = false; fit(); place(); clearTimeout(sayT); sayT = setTimeout(quiet, ms); return true; };
 
   /* going somewhere, but not on top of words: take the nearest free spot along the bottom */
   const crowd = c => {
@@ -41,20 +53,22 @@ async function make() {
   const free = c => { let best = c, score = 1e9; for (const o of [0, 90, -90, 180, -180, 280, -280, 400, -400, 540, -540, 700, -700]) { const v = clamp(c + o), k = crowd(v) * 260 + Math.abs(v - c); if (k < score) { score = k; best = v; } if (score < 200) break; } return best; };
   const wake = () => { idle = 0; if (asleep) { asleep = false; bot.play('Idle'); } };
   const goTo = v => { if (reduce || open) return; aim = v; if (running || Math.abs(clamp(v) - spot) > (small() ? 60 : 130)) { spot = clamp(v); goal = free(spot); wake(); } };
-  let aim = x, spot = x, rest = 0; const tidy = () => { clearTimeout(rest); rest = setTimeout(() => { if (reduce || open || away || gone || running) return; if (crowd(x) > 0) { const v = free(clamp(aim)); if (Math.abs(v - x) > 30) goal = v; } }, 350); };
+  let aim = x, spot = x, rest = 0; const tidy = () => { clearTimeout(rest); rest = setTimeout(() => { if (open || away || gone || running) return; if (!reduce && crowd(x) > 0) { const v = free(clamp(aim)); if (crowd(v) < crowd(x) && Math.abs(v - x) > 30) { goal = v; return; } } duck(); }, 350); };
+  // no free spot: it ducks and only peeks over the edge, so the words can be read
+  const duck = () => pal.classList.toggle('is-low', !open && !running && crowd(x) > 0);
   st.before = dt => {
     if (!dt) return; const d = goal - x, far = Math.abs(d);
     if (far > 6) {
-      if (!running) { running = true; bot.play('Running'); } bot.turn = Math.sign(d) * 1.25;
+      if (!running) { running = true; pal.classList.remove('is-low'); bot.play('Running'); } bot.turn = Math.sign(d) * 1.25;
       x += Math.sign(d) * Math.min(far, Math.max(260, Math.min(1100, far * 2.6)) * dt); put();
-    } else if (running) { running = false; bot.play('Idle'); bot.turn = 0; mem(sessionStorage, 'am-guide-x', Math.round(x)); }
+    } else if (running) { running = false; bot.play('Idle'); bot.turn = 0; mem(sessionStorage, 'am-guide-x', Math.round(x)); duck(); place(); }
     bot.x = x / unit(); bot.speed = 420 / unit();
     if (!running) { bot.look.x = Math.max(-1, Math.min(1, (mx - x) / 420)); bot.look.y = Math.max(-1, Math.min(1, (my - innerHeight + 90) / 520)); }
     if (!open && !running) { idle += dt; if (idle > 38 && !asleep) { asleep = true; bot.play('Flop'); speak('z z z', 2600); } }
   };
-  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; mx = e.clientX; my = e.clientY; if (asleep) wake(); idle = 0; if (!say.hidden && !say.querySelector('a')) { const r = say.getBoundingClientRect(); if (mx > r.left && mx < r.right && my > r.top && my < r.bottom) quiet(); } if (e.target.closest?.('.pal,.pal__say,.pal__menu')) { goal = x; return; } goTo(mx + (mx > innerWidth * .6 ? -1 : 1) * 96); }, { passive: true });
+  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; mx = e.clientX; my = e.clientY; if (asleep) wake(); idle = 0; if (!say.hidden && !say.querySelector('a')) { const r = say.getBoundingClientRect(); if (mx > r.left && mx < r.right && my > r.top && my < r.bottom) quiet(); } if (e.target.closest?.('.pal,.pal__say,.pal__menu')) { goal = x; return; } goTo(mx + (mx > W() * .6 ? -1 : 1) * 96); }, { passive: true });
   addEventListener('pointerdown', e => { mx = e.clientX; my = e.clientY; wake(); if (e.pointerType !== 'mouse' && !e.target.closest('.pal,.pal__say,.pal__menu')) goTo(mx); if (open && !e.target.closest('.pal,.pal__menu')) shut(); }, { passive: true });
-  addEventListener('scroll', () => { if (asleep) wake(); idle = 0; tidy(); }, { passive: true });
+  addEventListener('scroll', () => { if (asleep) wake(); idle = 0; if (!say.hidden && Math.abs(scrollY - said) > innerHeight * (small() ? .2 : .45)) quiet(); tidy(); }, { passive: true });
   addEventListener('resize', () => { x = goal = spot = clamp(x); put(); tidy(); });
   addEventListener('creature', e => { if (away || gone) return; wake(); goal = x; running = false; bot.turn = 0; if (bot.play(e.detail.act)) e.detail.done = true; });
   addEventListener('orchid', e => { const { fresh, found: n, of, name } = e.detail; const m = missing(); if (fresh) speak(n === of ? 'All eight! This one is for me.' : `A ${name.toLowerCase()}! ${of - n} to go. Try <a href="${KINDS[m][3]}">${KINDS[m][4]}</a>.`, 8000); });
@@ -70,8 +84,8 @@ async function make() {
     let k = 0; const T = ['Roll', 'Dance', 'Jump', 'Wave', 'Cheer']; menu.querySelector('[data-trick]').addEventListener('click', () => { bot.turn = 0; bot.play(T[k++ % T.length]); st.kick(); });
     menu.querySelector('[data-shut]').addEventListener('click', () => { shut(); body.focus(); });
   };
-  const shut = () => { open = false; menu.hidden = true; body.setAttribute('aria-expanded', false); };
-  body.addEventListener('click', () => { wake(); if (open) return shut(); quiet(); goal = x; build(); open = true; menu.hidden = false; put(); body.setAttribute('aria-expanded', true); bot.turn = 0; bot.play('Wave'); st.kick(); menu.querySelector('button, a').focus({ preventScroll: true }); });
+  const shut = () => { open = false; menu.hidden = true; body.setAttribute('aria-expanded', false); tidy(); };
+  body.addEventListener('click', () => { wake(); if (open) return shut(); quiet(); goal = x; build(); open = true; pal.classList.remove('is-low'); menu.hidden = false; put(); body.setAttribute('aria-expanded', true); bot.turn = 0; bot.play('Wave'); st.kick(); menu.querySelector('button, a').focus({ preventScroll: true }); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && open) { shut(); body.focus(); } });
   menu.addEventListener('focusout', e => { if (open && e.relatedTarget && !menu.contains(e.relatedTarget) && e.relatedTarget !== body) shut(); });
 
@@ -83,7 +97,7 @@ async function make() {
 
   /* one creature at a time: when it stands in a scene, the guide is there */
   const scenes = $$('[data-garden], [data-creature]'), inView = new Set();
-  const settle = () => { const want = gone || inView.size > 0; if (want === away) return; away = want; pal.classList.toggle('is-away', away); if (away) { quiet(); shut(); setTimeout(() => { if (away) st.paused = true; }, 500); } else { st.paused = false; st.kick(); if (!reduce && !told.has('hi')) setTimeout(() => once('hi', 'Hi, I’m the guide. Press me to go anywhere.', 6000), 1200); tidy(); } };
+  const settle = () => { const want = gone || inView.size > 0; if (want === away) return; away = want; pal.classList.toggle('is-away', away); if (away) { quiet(); shut(); setTimeout(() => { if (away) st.paused = true; }, 500); } else { st.paused = false; st.kick(); if (!reduce && !told.has('hi')) setTimeout(() => once('hi', small() ? 'Hi! Press me to go anywhere.' : 'Hi, I’m the guide. Press me to go anywhere.', small() ? 3600 : 6000), 1200); tidy(); } };
   const so = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? inView.add(e.target) : inView.delete(e.target)); settle(); }, { threshold: .3 }); scenes.forEach(s => so.observe(s));
   st.fit(); if (reduce) for (let i = 0; i < 20; i++) bot.update(.03); put(); if (!scenes.length) settle(); 
   return { leave() { gone = true; settle(); }, back() { gone = false; settle(); } };

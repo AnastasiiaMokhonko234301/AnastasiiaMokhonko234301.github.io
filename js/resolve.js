@@ -26,7 +26,7 @@ export function paint(ctx, src, cols, rows, cw, ch, { lo = .72, hi = 1.22, ramp 
 }
 
 function resolve(img) {
-  const box = img.parentElement, w = img.clientWidth, h = img.clientHeight; if (!w || !h) return;
+  const box = img.parentElement, w = img.clientWidth, h = img.clientHeight; if (w < 40 || h < 40) return;   // not on show, nothing to draw
   const cw = Math.max(6, w / 64), cols = Math.round(w / cw), CW = w / cols, rows = Math.round(h / (CW * 1.35)), CH = h / rows, k = Math.min(2, devicePixelRatio || 1);
   const c = document.createElement('canvas'); c.width = w * k; c.height = h * k; c.className = 'asc'; c.setAttribute('aria-hidden', 'true');
   c.style.cssText = `left:${img.offsetLeft}px;top:${img.offsetTop}px;width:${w}px;height:${h}px`;

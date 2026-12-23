@@ -89,12 +89,13 @@ const FRAG = /* glsl */`
     vec3 o = mix(lo, hi2, g * amt);
     if (sky > .5 && uNight > .5 && still < .4) o = mix(c, vec3(.95, .95, .82), g * smoothstep(.2, .5, k));
 
-    /* arriving: cells land from the sky down. leaving: they let go from the grass up */
+    /* arriving: cells land from the sky down. leaving: they get bigger */
     float y = c0.y / uRes.y, h = hash(id + 3.1);
     float land = smoothstep(0., .08, uIntro * 1.35 - (y * .75 + h * .45));
     vec3 blank = mix(uSky, uSky * 1.18, glyph((px - id * C) / C, hash(id + floor(uTime * 12.))));
     o = mix(blank, o, land);
-    float a = step(uMelt * 1.5 - .22, h * .55 + (1. - y) * .75);
+    /* only the last rows let go, as a ragged edge; the picture itself never empties while it is on screen */
+    float a = step(uMelt * .03, (1. - y) + (h - .5) * .04 * step(.001, uMelt));
     gl_FragColor = vec4(o * a, a);
   }`;
 
@@ -210,10 +211,10 @@ async function start(host) {
     bot.walkTo(about ? Math.max(iw * .56, Math.min(iw * .87, x - ox)) : Math.max(m, Math.min(st.w - m, x)) - ox);
   });
 
-  /* the picture comes apart as you scroll on */
+  /* the characters grow as you scroll on */
   if (host.dataset.garden === 'hero' && !reduce) {
     const track = host.parentElement;
-    const melt = () => { const r = track.getBoundingClientRect(), room = Math.max(1, r.height - innerHeight * .55); u.uMelt.value = Math.max(0, Math.min(1, -r.top / room)); };
+    const melt = () => { const r = track.getBoundingClientRect(); u.uMelt.value = Math.max(0, Math.min(.9, (60 - r.top) / Math.max(1, r.height))); };
     addEventListener('scroll', melt, { passive: true }); melt();
   }
 
